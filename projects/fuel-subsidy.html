@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Targeted Fuel Subsidy System | Syeda Hafsa</title>
+    <meta name="description" content="Case study: predicting fuel hardship for 500 simulated households in RapidMiner, then sharing a fixed RM120,000 budget with an optimisation model in Excel.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Targeted Fuel Subsidy System | Syeda Hafsa">
+    <meta property="og:description" content="Case study: predicting fuel hardship for 500 simulated households in RapidMiner, then sharing a fixed RM120,000 budget with an optimisation model in Excel.">
+    <meta property="og:url" content="https://syedahafsa135.github.io/projects/fuel-subsidy.html">
+    <meta property="og:image" content="https://syedahafsa135.github.io/assets/images/fuel-subsidy/dashboard-baseline.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=8">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+    <div class="container bar">
+        <a class="brand" href="../index.html">Syeda Hafsa</a>
+        <a class="back-link" href="../index.html#projects"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+    </div>
+</header>
+
+<main id="main" class="cs-body">
+
+<section class="cs-head">
+    <div class="container">
+        <p class="eyebrow">Case study · Predictive modelling · Optimisation · Group project</p>
+        <h1>Who should get a fuel subsidy when the budget runs out?</h1>
+        <p class="lede">A system that predicts which households will struggle with fuel costs, then decides who gets help and how much, within RM120,000 and a set of fairness rules.</p>
+        <p class="aside">RM120,000, 435 eligible households, zero ringgit left over.</p>
+        <dl class="cs-meta">
+            <div><dt>Context</dt><dd>TTTU6314 Business Intelligence and Analytics, UKM</dd></div>
+            <div><dt>Team</dt><dd>4 people</dd></div>
+            <div><dt>My role</dt><dd>RapidMiner analysis and predictive modelling; presenter for the pitch and Q&amp;A</dd></div>
+            <div><dt>Tools</dt><dd>RapidMiner, Excel, OpenSolver, PowerPoint</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>The problem</h2>
+        <p>In this course case, a state wants to stop giving every household the same fuel subsidy. Petrol would rise from RM2.05 to RM3.20 a litre, and lower-income (B40) households would then spend 14.8% of their income on fuel on average. The first monthly budget is RM120,000, which can't cover all 435 eligible households, so the state needs a fair way to choose.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>What we did, and what I did</h2>
+        <ol class="steps">
+            <li><strong>Prepare the data (me)</strong><span>500 simulated households, 12 columns, no missing values. I added 11 columns in RapidMiner and log-transformed income and fuel burden, because both were very skewed.</span></li>
+            <li><strong>Predict hardship (me)</strong><span>I trained a linear regression on 7 household features to predict fuel burden, then turned it into a probability that fuel takes 10% or more of income. I left fuel litres out, because burden is calculated from them.</span></li>
+            <li><strong>Optimise the payments (team)</strong><span>A model with 1,000 decision variables picks who is funded and how much they get: RM600, plus a top-up of up to RM600 that grows with severity. At least 60% of the money must go to B40.</span></li>
+            <li><strong>Test it (team, plus my own checks)</strong><span>We ran 15 scenarios and a fairness review. In my individual version I added a calibration check and a tougher rule for the model to beat.</span></li>
+        </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Results</h2>
+        <div class="stats">
+            <div class="stat"><span class="stat-value">143</span><span class="stat-label">households funded, of 435 eligible</span></div>
+            <div class="stat"><span class="stat-value">RM120,000</span><span class="stat-label">spent, 100% of the budget</span></div>
+            <div class="stat"><span class="stat-value">89.2%</span><span class="stat-label">of the money went to B40 households</span></div>
+            <div class="stat"><span class="stat-value">92%</span><span class="stat-label">of funded households really are in hardship</span></div>
+        </div>
+
+        <article class="finding">
+            <span class="finding-num" aria-hidden="true">01</span>
+            <div>
+                <h3>The prediction is accurate enough to trust as a probability</h3>
+                <p>In 10-fold cross-validation the regression reached a squared correlation of 0.83. I then checked whether a predicted 80% really means about 80%. It does: across all eligible households the model expected 44.3% to be in hardship and 43.7% were. The Brier score is 0.084, where 0 is perfect.</p>
+                <h4 class="chart-title">Predicted and actual hardship, by probability band (%)</h4>
+                <p class="chart-note">435 eligible households. The closer each pair, the better.</p>
+                <div class="chart" data-chart="tf-calibration"></div>
+            </div>
+        </article>
+
+        <article class="finding">
+            <span class="finding-num" aria-hidden="true">02</span>
+            <div>
+                <h3>Optimisation beat every simple rule, with the same money</h3>
+                <p>Our total benefit score was 106,812.62. Paying a flat RM600 down the hardship ranking scored 100,902. A flat RM1,200 scored 104,936. I also wrote a tougher rule that pays RM600 plus the full top-up in ranking order. It funded 130 households, left RM255 unspent and scored 106,076.</p>
+                <h4 class="chart-title">How much better the optimised plan scored (%)</h4>
+                <p class="chart-note">Gain in total hardship-weighted benefit over each rule, same RM120,000.</p>
+                <div class="chart" data-chart="tf-gain"></div>
+                <p>We also solved a relaxed version of the problem, which gives the highest score any plan could reach. It matched ours exactly, so the plan is proven optimal.</p>
+            </div>
+        </article>
+
+        <article class="finding">
+            <span class="finding-num" aria-hidden="true">03</span>
+            <div>
+                <h3>Rural households were not left behind</h3>
+                <p>Rural households are 27% of eligible households but 37% of those in hardship. They received 39.6% of the money, with no rural quota switched on. The model picked this up through commuting distance.</p>
+                <h4 class="chart-title">Share of eligible households and share of money, by region (%)</h4>
+                <div class="chart" data-chart="tf-region"></div>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="container">
+        <h2>Try the scenarios</h2>
+        <div class="dash explorer">
+            <label class="field" for="scenario">Change one policy setting
+                <select id="scenario"></select>
+            </label>
+            <div class="kpis" id="scenario-kpis" aria-live="polite"></div>
+            <p class="explorer-note" id="scenario-note" aria-live="polite"></p>
+            <p class="fine-print">These are the 15 results we solved and logged in Excel with OpenSolver. The page looks them up. It does not solve the model again. α sets how much a top-up ringgit is worth compared with a base ringgit.</p>
+            <noscript><p>This tool needs JavaScript.</p></noscript>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>The dashboard and the models</h2>
+        <p>The Excel dashboard shows 16 indicators, 8 policy checks and a lookup that explains the decision for any household.</p>
+        <div class="gallery">
+                <figure class="shot">
+                    <img src="../assets/images/fuel-subsidy/dashboard-baseline.png" alt="Excel dashboard at alpha 0.8: 143 households funded, RM120,000 used, 89% to B40, average subsidy RM839.16, objective 106,812.62, and eight policy checks all showing PASS." width="1132" height="509" loading="lazy">
+                    <figcaption>Excel dashboard, baseline: 143 households funded and all 8 policy checks pass.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/images/fuel-subsidy/dashboard-alpha-06.png" alt="The same Excel dashboard at alpha 0.6: 176 households funded, average subsidy RM681.82, 85% to B40." width="1126" height="469" loading="lazy">
+                    <figcaption>The same dashboard after one change (α from 0.8 to 0.6): 176 households, smaller payments.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/images/fuel-subsidy/rapidminer-process.png" alt="RapidMiner process: filter examples, select attributes, set role, cross validation, linear regression, apply model and store." width="1091" height="670" loading="lazy">
+                    <figcaption>My RapidMiner process: filter, cross-validate, train the regression, then score all 500 households.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/images/fuel-subsidy/roc-logistic.png" alt="ROC chart from RapidMiner for logistic regression, AUC 0.948 plus or minus 0.031." width="1182" height="736" loading="lazy">
+                    <figcaption>Logistic regression as a benchmark: AUC 0.948, the best of the five classifiers I compared.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/images/fuel-subsidy/opensolver-model.png" alt="OpenSolver model window: maximise cell T2, variable cells G2 to H501, seven constraints, CBC solver engine." width="1000" height="873" loading="lazy">
+                    <figcaption>The optimisation set-up in OpenSolver: one objective, 1,000 variables, 7 constraints.</figcaption>
+                </figure>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Limitations</h2>
+        <div class="callout">
+        <ul class="plain">
+            <li>The households are simulated, so this shows how the method works, not real outcomes.</li>
+            <li>The data has no hardship label. We defined it as spending 10% or more of income on fuel, and the results depend on that line.</li>
+            <li>Predictions can be wrong for one household. One family with a 14.7% burden narrowly missed out while another at 5.9% was funded.</li>
+            <li>58 of the 190 households in hardship were not reached, because the budget ran out.</li>
+        </ul>
+        </div>
+        <div class="project-buttons">
+            <a class="btn primary small" href="kafe-sihat.html">Next: Kafe Sihat pricing</a>
+            <a class="btn small" href="../index.html#projects">Back to all projects</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; <span id="year">2026</span> Syeda Hafsa · <a href="../index.html">Home</a></p>
+    </div>
+</footer>
+
+<script src="../assets/js/main.js?v=8"></script>
+<script src="../assets/js/explorers.js?v=8"></script>
+</body>
+</html>

@@ -129,6 +129,50 @@
        Every number here is a verified project result (see the comments in index.html).
        To change a chart, edit the numbers here only. */
     var CHARTS = {
+        /* Fuel subsidy (TFSRS workbook: My_Extensions, Scenarios, Fairness) */
+        'tf-gain': {
+            type: 'bars', digits: 1, valueName: 'Gain (%)',
+            rows: [['Flat RM600 by rank', 5.9], ['Flat RM1,200 by rank', 1.8], ['RM600 + full top-up by rank', 0.7]],
+            tip: function (r) { return 'Optimised plan scored ' + r[1].toFixed(1) + '% higher than: ' + r[0]; }
+        },
+        'tf-alpha': {
+            type: 'bars', digits: 0, valueName: 'Households',
+            rows: [['α = 0.5', 191], ['α = 0.6', 176], ['α = 0.8 (baseline)', 143], ['α = 1.0', 131]],
+            tip: function (r) { return r[0] + ': ' + r[1] + ' households, average RM' + { 191: 628, 176: 682, 143: 839, 131: 916 }[r[1]]; }
+        },
+        'tf-calibration': {
+            type: 'grouped', digits: 1, max: 100, styles: ['s3', 's1'],
+            series: ['Predicted', 'Actual'],
+            rows: [['0.0 to 0.1', 1.9, 1.4], ['0.1 to 0.3', 18.4, 12.3], ['0.3 to 0.5', 39.3, 33.3],
+                ['0.5 to 0.7', 62.2, 72.5], ['0.7 to 0.9', 81.6, 81.6], ['0.9 to 1.0', 97.1, 97.1]]
+        },
+        'tf-region': {
+            type: 'grouped', digits: 1, max: 100, styles: ['s3', 's1'],
+            series: ['Share of eligible households', 'Share of money'],
+            rows: [['Urban', 50.1, 39.0], ['Semi-urban', 22.5, 21.5], ['Rural', 27.4, 39.6]]
+        },
+        /* Kafe Sihat (Phase 1 workbook, Model sheet) */
+        'ks-profit': {
+            type: 'bars', digits: 0, valueName: 'Profit (RM a week)',
+            rows: [['RM1.20 (today)', 3544], ['RM1.50', 6615], ['RM1.80', 8176]],
+            tip: function (r) { var d = r[1] - 6000; return r[0] + ': RM' + Math.abs(d).toLocaleString('en-US') + (d < 0 ? ' below' : ' above') + ' the target'; }
+        },
+        'ks-puffs': {
+            type: 'bars', digits: 0, valueName: 'Puffs a week',
+            rows: [['RM1.20 (today)', 9501], ['RM1.50', 8202], ['RM1.80', 6902]],
+            tip: function (r) { return r[0] + ': ' + r[1].toLocaleString('en-US') + ' puffs a week'; }
+        },
+        /* Car decision (CarDecision workbook, Evaluation and Calculations sheets) */
+        'cd-score': {
+            type: 'bars', digits: 3, max: 1, valueName: 'Score',
+            rows: [['Perodua Alza', 0.952], ['Perodua Aruz', 0.819], ['Honda City (fails)', 0.783], ['Proton X90 (fails)', 0.519]],
+            tip: function (r) { return r[0] + ': ' + r[1].toFixed(3) + ' out of 1'; }
+        },
+        'cd-cost': {
+            type: 'bars', digits: 0, valueName: 'RM a month',
+            rows: [['Perodua Alza', 760], ['Perodua Aruz', 997], ['Honda City', 1240], ['Proton X90', 1442]],
+            tip: function (r) { return r[0] + ': RM' + r[1].toLocaleString('en-US') + ' a month after resale'; }
+        },
         'p2p-split': {
             type: 'stack', unit: 'loans',
             parts: [
@@ -259,11 +303,11 @@
         host.appendChild(det);
     }
 
-    function legend(host, names) {
+    function legend(host, names, styles) {
         var ul = el('ul', 'legend');
         names.forEach(function (n, i) {
             var li = el('li');
-            li.appendChild(el('span', 'swatch s' + (i + 1)));
+            li.appendChild(el('span', 'swatch ' + (styles ? styles[i] : 's' + (i + 1))));
             li.appendChild(document.createTextNode(n));
             ul.appendChild(li);
         });
@@ -296,15 +340,16 @@
         }
 
         if (cfg.type === 'grouped') {
-            legend(host, cfg.series);
+            var st = cfg.styles || ['s1', 's2'];
+            legend(host, cfg.series, st);
             var list = el('ul', 'bars');
             cfg.rows.forEach(function (r) {
                 var li = el('li', 'group-row');
                 li.tabIndex = 0;
                 li.appendChild(el('span', 'bar-label', r[0]));
                 var lines = el('span', 'group-lines');
-                lines.appendChild(barLine(r[1], cfg.max, cfg.digits, 's1'));
-                lines.appendChild(barLine(r[2], cfg.max, cfg.digits, 's2'));
+                lines.appendChild(barLine(r[1], cfg.max, cfg.digits, st[0]));
+                lines.appendChild(barLine(r[2], cfg.max, cfg.digits, st[1]));
                 li.appendChild(lines);
                 var tip = el('span', 'tip', r[0] + ': ' + cfg.series[0] + ' ' + fmt(r[1], cfg.digits) +
                     ', ' + cfg.series[1] + ' ' + fmt(r[2], cfg.digits));

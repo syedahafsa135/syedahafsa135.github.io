@@ -39,7 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <!-- When you change style.css or main.js, bump ?v= here and on every page in projects/ -->
-    <link rel="stylesheet" href="assets/css/style.css?v=7">
+    <link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
 
@@ -141,7 +141,10 @@
 
         <div class="dash">
             <div class="tabs" role="tablist" aria-label="Choose a project">
-                <button class="tab" role="tab" id="tab-loan" aria-controls="panel-loan" aria-selected="true" type="button">Loan default</button>
+                <button class="tab" role="tab" id="tab-subsidy" aria-controls="panel-subsidy" aria-selected="true" type="button">Fuel subsidy</button>
+                <button class="tab" role="tab" id="tab-kafe" aria-controls="panel-kafe" aria-selected="false" tabindex="-1" type="button">Café pricing</button>
+                <button class="tab" role="tab" id="tab-carchoice" aria-controls="panel-carchoice" aria-selected="false" tabindex="-1" type="button">Car choice</button>
+                <button class="tab" role="tab" id="tab-loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1" type="button">Loan default</button>
                 <button class="tab" role="tab" id="tab-hotel" aria-controls="panel-hotel" aria-selected="false" tabindex="-1" type="button">Hotel stats (R)</button>
                 <button class="tab" role="tab" id="tab-p2p" aria-controls="panel-p2p" aria-selected="false" tabindex="-1" type="button">P2P lending</button>
                 <button class="tab" role="tab" id="tab-sales" aria-controls="panel-sales" aria-selected="false" tabindex="-1" type="button">Sales</button>
@@ -151,8 +154,95 @@
                 <button class="tab" role="tab" id="tab-mouse" aria-controls="panel-mouse" aria-selected="false" tabindex="-1" type="button">Virtual mouse</button>
             </div>
 
+            <!-- Fuel subsidy (source: TFSRS workbook, sheets Dashboard, Scenarios and My_Extensions) -->
+            <div class="panel" role="tabpanel" id="panel-subsidy" aria-labelledby="tab-subsidy" tabindex="0">
+                <div class="panel-head">
+                    <h3>Who should get a fuel subsidy from a fixed RM120,000?</h3>
+                    <p>4-person group project. I did the RapidMiner analysis and predictive modelling. 500 simulated households, 435 eligible.</p>
+                </div>
+                <div class="kpis">
+                    <div class="kpi"><span class="kpi-value">143</span><span class="kpi-label">households funded</span></div>
+                    <div class="kpi"><span class="kpi-value">100%</span><span class="kpi-label">of the RM120,000 budget used</span></div>
+                    <div class="kpi"><span class="kpi-value">89.2%</span><span class="kpi-label">of the money to B40 households</span></div>
+                    <div class="kpi"><span class="kpi-value">0.084</span><span class="kpi-label">Brier score of the hardship probability (0 is perfect)</span></div>
+                </div>
+                <div class="charts">
+                    <div class="chart-card">
+                        <h4>Gain over simpler rules (%)</h4>
+                        <p class="chart-note">How much more hardship-weighted benefit the optimised plan gave with the same money.</p>
+                        <div class="chart" data-chart="tf-gain"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Households funded as α changes</h4>
+                        <p class="chart-note">The same RM120,000 each time. A lower α helps more households with smaller payments. The baseline is 0.8.</p>
+                        <div class="chart" data-chart="tf-alpha"></div>
+                    </div>
+                </div>
+                <div class="panel-foot">
+                    <a href="projects/fuel-subsidy.html">Read the case study and try 15 scenarios →</a>
+                </div>
+            </div>
+
+            <!-- Kafe Sihat (source: Phase 1 workbook, sheet Model) -->
+            <div class="panel" role="tabpanel" id="panel-kafe" aria-labelledby="tab-kafe" tabindex="0" hidden>
+                <div class="panel-head">
+                    <h3>What should a hospital café charge for a curry puff?</h3>
+                    <p>A fictional teaching case. Demand and cost models built from 104 weeks of sales.</p>
+                </div>
+                <div class="kpis">
+                    <div class="kpi"><span class="kpi-value">RM3,544</span><span class="kpi-label">weekly profit today, at RM1.20</span></div>
+                    <div class="kpi"><span class="kpi-value">RM6,615</span><span class="kpi-label">weekly profit at RM1.50</span></div>
+                    <div class="kpi"><span class="kpi-value">RM6,000</span><span class="kpi-label">weekly profit target</span></div>
+                    <div class="kpi"><span class="kpi-value">0.926</span><span class="kpi-label">R² of the demand model</span></div>
+                </div>
+                <div class="charts">
+                    <div class="chart-card">
+                        <h4>Predicted weekly profit (RM)</h4>
+                        <p class="chart-note">RM1.20 misses the RM6,000 target. RM1.50 and RM1.80 meet it.</p>
+                        <div class="chart" data-chart="ks-profit"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Predicted puffs sold a week</h4>
+                        <p class="chart-note">The cost of a higher price: fewer people served.</p>
+                        <div class="chart" data-chart="ks-puffs"></div>
+                    </div>
+                </div>
+                <div class="panel-foot">
+                    <a href="projects/kafe-sihat.html">Read the case study and try a price →</a>
+                </div>
+            </div>
+
+            <!-- Car decision (source: CarDecision workbook, sheets Evaluation and Calculations) -->
+            <div class="panel" role="tabpanel" id="panel-carchoice" aria-labelledby="tab-carchoice" tabindex="0" hidden>
+                <div class="panel-head">
+                    <h3>Which car can a family of five afford for nine years?</h3>
+                    <p>Individual assignment. Four cars, five limits, and a budget checked in every year of the loan.</p>
+                </div>
+                <div class="kpis">
+                    <div class="kpi"><span class="kpi-value">0.952</span><span class="kpi-label">score of the winner, the Perodua Alza</span></div>
+                    <div class="kpi"><span class="kpi-value">RM760</span><span class="kpi-label">its net cost a month after resale</span></div>
+                    <div class="kpi"><span class="kpi-value">2 of 4</span><span class="kpi-label">cars fail before the loan ends</span></div>
+                    <div class="kpi"><span class="kpi-value">6 of 6</span><span class="kpi-label">weight sets keep the same winner</span></div>
+                </div>
+                <div class="charts">
+                    <div class="chart-card">
+                        <h4>Weighted score</h4>
+                        <p class="chart-note">Cost, safety, space, fuel and resale. The City and X90 are shown but fail a limit.</p>
+                        <div class="chart" data-chart="cd-score"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Net cost a month after resale (RM)</h4>
+                        <p class="chart-note">Average over nine years. Lower is better.</p>
+                        <div class="chart" data-chart="cd-cost"></div>
+                    </div>
+                </div>
+                <div class="panel-foot">
+                    <a href="projects/car-decision.html">Read the case study and change the weights →</a>
+                </div>
+            </div>
+
             <!-- Loan default -->
-            <div class="panel" role="tabpanel" id="panel-loan" aria-labelledby="tab-loan" tabindex="0">
+            <div class="panel" role="tabpanel" id="panel-loan" aria-labelledby="tab-loan" tabindex="0" hidden>
                 <div class="panel-head">
                     <h3>Which classifier finds defaulting loans best?</h3>
                     <p>Five tuned models in a leakage-free pipeline, scored once on 10,214 untouched test loans.</p>
@@ -406,9 +496,31 @@
             <button class="filter" type="button" data-filter="bi" aria-pressed="false">Dashboards / BI</button>
             <button class="filter" type="button" data-filter="software" aria-pressed="false">Software / Systems</button>
         </div>
-        <p class="filter-count" id="filter-count" role="status" aria-live="polite">10 projects</p>
+        <p class="filter-count" id="filter-count" role="status" aria-live="polite">14 projects</p>
 
         <div class="project-list">
+
+            <!-- Fuel subsidy (team) -->
+            <article class="project" data-tags="analytics ml bi">
+                <div class="project-text">
+                    <h3><a href="projects/fuel-subsidy.html">Targeted fuel subsidy system (team)</a></h3>
+                    <p class="tools">RapidMiner · Excel · OpenSolver · PowerPoint</p>
+                    <p class="question">Which of 500 households should get a fuel subsidy from a fixed RM120,000?</p>
+                    <p class="desc">We predicted each household's risk of fuel hardship, then used an optimisation model to decide who gets paid and how much, with rules that protect lower-income households. Tested across 15 scenarios.</p>
+                    <p class="result"><strong>Key finding:</strong> 143 households funded with the whole budget used, 89.2% of the money to B40, and 5.9% more benefit than paying everyone a flat RM600.</p>
+                    <p class="team-note">My part: the RapidMiner analysis and predictive modelling. I also presented the pitch and answered the Q&amp;A.</p>
+                    <div class="links">
+                        <a href="projects/fuel-subsidy.html">Read case study →</a>
+                        <a href="#dashboard" data-tab="subsidy">See results</a>
+                    </div>
+                </div>
+                <figure class="project-figure">
+                    <a class="frame photo" href="projects/fuel-subsidy.html" tabindex="-1" aria-hidden="true">
+                        <img src="assets/images/fuel-subsidy/dashboard-baseline.png" alt="" width="1132" height="509" loading="lazy">
+                    </a>
+                    <figcaption>The Excel dashboard: 16 indicators, 8 policy checks and a household lookup.</figcaption>
+                </figure>
+            </article>
 
             <!-- Loan Default -->
             <article class="project" data-tags="ml analytics">
@@ -429,6 +541,48 @@
                         <img src="assets/images/loan/roc-pr-curves.png" alt="" width="1198" height="450" loading="lazy">
                     </a>
                     <figcaption>ROC and precision–recall curves of the five tuned models.</figcaption>
+                </figure>
+            </article>
+
+            <!-- Loan Default in SQL -->
+            <article class="project" data-tags="analytics bi">
+                <div class="project-text">
+                    <h3><a href="projects/loan-default-sql.html">Loan default risk in SQL</a></h3>
+                    <p class="tools">SQL (SQLite) · CTEs · window functions · Power BI · Python · pandas</p>
+                    <p class="question">Which borrowers default, in numbers a credit team can read?</p>
+                    <p class="desc">Audited and cleaned 255,347 loans in SQLite, then answered 11 risk questions, one SQL file each: GROUP BY/HAVING basics, then CTE chains, moving averages, LAG, NTILE deciles, RANK within partitions and a Pareto cut. Five results were cross-checked in pandas, and all matched. Finished with a one-page Power BI report built on a SQL view.</p>
+                    <p class="result"><strong>Key finding:</strong> four simple red flags take the default rate from 4.9% to 53.2%. Loans with two or more flags are 23.8% of the book but hold 47.4% of defaults.</p>
+                    <div class="links">
+                        <a href="projects/loan-default-sql.html">Read case study →</a>
+                        <a href="https://github.com/syedahafsa135/loan-default-sql" target="_blank" rel="noopener">Code on GitHub</a>
+                    </div>
+                </div>
+                <figure class="project-figure">
+                    <a class="frame photo" href="projects/loan-default-sql.html" tabindex="-1" aria-hidden="true">
+                        <img src="assets/images/loan-sql/red-flag-scorecard.png" alt="" width="1373" height="936" loading="lazy">
+                    </a>
+                    <figcaption>Default rate by number of red flags, from a three-step CTE.</figcaption>
+                </figure>
+            </article>
+
+            <!-- Kafe Sihat -->
+            <article class="project" data-tags="analytics stats">
+                <div class="project-text">
+                    <h3><a href="projects/kafe-sihat.html">Kafe Sihat pricing model</a></h3>
+                    <p class="tools">Excel · regression · cost modelling · sensitivity analysis</p>
+                    <p class="question">What price gets a café to RM6,000 a week and keeps its snack affordable?</p>
+                    <p class="desc">We modelled demand from 104 weeks of sales and found the real cost curve, then tested three prices against profit, price and capacity limits. The café is a fictional teaching case.</p>
+                    <p class="result"><strong>Key finding:</strong> RM1.50 lifts weekly profit from RM3,544 to RM6,615 and stays within the requested price, but a cost rise of about 11% would remove the margin.</p>
+                    <div class="links">
+                        <a href="projects/kafe-sihat.html">Read case study →</a>
+                        <a href="#dashboard" data-tab="kafe">See results</a>
+                    </div>
+                </div>
+                <figure class="project-figure">
+                    <a class="frame photo" href="projects/kafe-sihat.html" tabindex="-1" aria-hidden="true">
+                        <img src="assets/images/kafe-sihat/profit-by-price.png" alt="" width="1400" height="800" loading="lazy">
+                    </a>
+                    <figcaption>Predicted weekly profit at each price, against the RM6,000 target.</figcaption>
                 </figure>
             </article>
 
@@ -473,6 +627,27 @@
                         <img src="assets/images/p2p/dashboard-risk.png" alt="" width="1282" height="731" loading="lazy">
                     </a>
                     <figcaption>My Power BI borrower risk dashboard (one of two).</figcaption>
+                </figure>
+            </article>
+
+            <!-- Car decision -->
+            <article class="project" data-tags="analytics bi">
+                <div class="project-text">
+                    <h3><a href="projects/car-decision.html">Family car decision model</a></h3>
+                    <p class="tools">Excel · weighted scoring · constraints · sensitivity analysis</p>
+                    <p class="question">Which of four cars can a family of five afford for the whole loan?</p>
+                    <p class="desc">An individual assignment. I modelled the full cost of each car for all nine loan years, removed the ones that break a limit, and scored the rest on cost, safety, space, fuel and resale.</p>
+                    <p class="result"><strong>Key finding:</strong> all four cars fit the budget in year 1, but two go over it by year 8. The Perodua Alza scored highest (0.952) and won under all six weight sets.</p>
+                    <div class="links">
+                        <a href="projects/car-decision.html">Read case study →</a>
+                        <a href="#dashboard" data-tab="carchoice">See results</a>
+                    </div>
+                </div>
+                <figure class="project-figure">
+                    <a class="frame photo" href="projects/car-decision.html" tabindex="-1" aria-hidden="true">
+                        <img src="assets/images/car-decision/money-left-by-year.png" alt="" width="1040" height="378" loading="lazy">
+                    </a>
+                    <figcaption>Money left each month by loan year. Two cars fall below zero.</figcaption>
                 </figure>
             </article>
 
@@ -770,9 +945,10 @@
                 <ul class="skill-list">
                     <li>Python (pandas, NumPy)</li>
                     <li>R (tidyverse, ggplot2)</li>
-                    <li>SQL (SQL Server)</li>
+                    <li>SQL: CTEs, window functions (SQLite, SQL Server)</li>
                     <li>Power BI</li>
-                    <li>WEKA 3.8</li>
+                    <li>Excel: decision models, OpenSolver</li>
+                    <li>RapidMiner, WEKA 3.8</li>
                     <li>Statistics: t-tests, ANOVA, chi-square, regression</li>
                     <li>Data cleaning and EDA</li>
                     <li>Matplotlib, Seaborn</li>
@@ -866,6 +1042,6 @@
     </div>
 </footer>
 
-<script src="assets/js/main.js?v=7"></script>
+<script src="assets/js/main.js?v=8"></script>
 </body>
 </html>

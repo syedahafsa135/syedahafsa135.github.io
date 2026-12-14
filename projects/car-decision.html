@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Car Decision Model | Syeda Hafsa</title>
+    <meta name="description" content="Case study: an Excel decision model that compares four cars for a family of five on a fixed income, across all nine years of the loan. With interactive weights.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Family Car Decision Model | Syeda Hafsa">
+    <meta property="og:description" content="Case study: an Excel decision model that compares four cars for a family of five on a fixed income, across all nine years of the loan. With interactive weights.">
+    <meta property="og:url" content="https://syedahafsa135.github.io/projects/car-decision.html">
+    <meta property="og:image" content="https://syedahafsa135.github.io/assets/images/car-decision/money-left-by-year.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=8">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+    <div class="container bar">
+        <a class="brand" href="../index.html">Syeda Hafsa</a>
+        <a class="back-link" href="../index.html#projects"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+    </div>
+</header>
+
+<main id="main" class="cs-body">
+
+<section class="cs-head">
+    <div class="container">
+        <p class="eyebrow">Case study · Decision modelling · Individual project</p>
+        <h1>Which car can a family of five afford for nine years?</h1>
+        <p class="lede">Four cars fit the budget in year 1. Two of them stop fitting before the loan ends. I built an Excel model that checks every year, then scores the cars that are left.</p>
+        <p class="aside">the Honda City passed the first-year test. then came year eight.</p>
+        <dl class="cs-meta">
+            <div><dt>Context</dt><dd>TTTU6314 Business Intelligence and Analytics, UKM</dd></div>
+            <div><dt>Team</dt><dd>Individual assignment</dd></div>
+            <div><dt>Data</dt><dd>4 new cars: published prices, safety ratings, fuel use and used-car values</dd></div>
+            <div><dt>Tools</dt><dd>Excel (weighted scoring, constraints, sensitivity analysis)</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>The problem</h2>
+        <p>A family of five shares one ageing car and wants to replace it on a fixed income of RM7,000 a month. Living costs keep rising, so the money left for a car shrinks every year. The question is which of four cars gives the best value without running out of budget before the loan is paid.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>What I did</h2>
+        <ol class="steps">
+            <li><strong>Collect the data</strong><span>I gathered price, seats, fuel use, safety rating, road tax and resale value for four cars from published sources, and recorded the source of each.</span></li>
+            <li><strong>Work out the real monthly cost</strong><span>Instalment, fuel, insurance, road tax and servicing for each of the nine loan years, set against a budget that falls from RM2,100 to RM1,379.</span></li>
+            <li><strong>Remove, then score</strong><span>Any car that breaks one of five limits is out. I scored the rest on cost (30%), safety (25%), space (20%), fuel (15%) and resale (10%).</span></li>
+            <li><strong>Check the model</strong><span>My instalment formula gave RM770.73 against a published RM770. I then changed the weights, petrol price, loan terms and income growth to see if the answer moved.</span></li>
+        </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Results</h2>
+        <div class="stats">
+            <div class="stat"><span class="stat-value">0.952</span><span class="stat-label">score for the Perodua Alza, ranked first</span></div>
+            <div class="stat"><span class="stat-value">RM760</span><span class="stat-label">a month for the Alza after resale, the lowest of the four</span></div>
+            <div class="stat"><span class="stat-value">RM244</span><span class="stat-label">a month still spare in its tightest year</span></div>
+            <div class="stat"><span class="stat-value">2 of 4</span><span class="stat-label">cars failed, although all 4 fit in year 1</span></div>
+        </div>
+
+        <div class="table-wrap">
+        <table class="cs-table">
+            <caption>The four cars, 10% down payment and a 9-year loan at 3% flat</caption>
+            <thead><tr><th scope="col">Car</th><th scope="col">Net cost a month</th><th scope="col">Safety stars</th><th scope="col">Seats</th><th scope="col">L/100 km</th><th scope="col">Resale after 9 years</th><th scope="col">Score</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+                <tr class="best"><th scope="row">Perodua Alza 1.5 AV</th><td>RM760</td><td>5</td><td>7</td><td>5.3</td><td>65.9%</td><td>0.952</td><td>1st</td></tr>
+                <tr><th scope="row">Perodua Aruz 1.5 AV</th><td>RM997</td><td>5</td><td>7</td><td>6.4</td><td>36.6%</td><td>0.819</td><td>2nd</td></tr>
+                <tr><th scope="row">Honda City 1.5 e:HEV RS</th><td>RM1,240</td><td>5</td><td>5</td><td>3.6</td><td>37.3%</td><td>0.783</td><td>Over budget in years 8 and 9</td></tr>
+                <tr><th scope="row">Proton X90 1.5T Lite</th><td>RM1,442</td><td>1</td><td>7</td><td>6.9</td><td>21.6%</td><td>0.519</td><td>Over budget and below 4 stars</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="container">
+        <h2>See why two cars drop out</h2>
+        <div class="dash explorer">
+            <div class="filters" id="car-buttons" role="group" aria-label="Choose a car to highlight"></div>
+            <label class="tick" for="growth"><input type="checkbox" id="growth"> What if income grew 2% a year?</label>
+            <h3 class="chart-title">Money left each month after car costs (RM)</h3>
+            <p class="chart-note">Below zero, the family can't afford the car that year. Grey lines are the other three cars.</p>
+            <div class="line-chart" id="year-chart"></div>
+            <p class="explorer-note" id="year-note" aria-live="polite"></p>
+            <noscript><p>This tool needs JavaScript.</p></noscript>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Change what matters</h2>
+        <p>Weights are personal, so I tested six sets. The Alza stayed the best car that passes every limit in all six. Move the sliders to try your own.</p>
+        <div class="dash explorer">
+            <div class="filters" role="group" aria-label="Weight sets tested in the report">
+                <button class="filter" type="button" data-preset="base">My weights</button>
+                <button class="filter" type="button" data-preset="cost">Cost first</button>
+                <button class="filter" type="button" data-preset="safety">Safety first</button>
+                <button class="filter" type="button" data-preset="space">Space first</button>
+                <button class="filter" type="button" data-preset="fuel">Fuel first</button>
+                <button class="filter" type="button" data-preset="equal">Equal</button>
+            </div>
+            <div class="explorer-split">
+                <div>
+                    <label class="field" for="w-cost">Low cost <output id="w-cost-out" for="w-cost">30%</output>
+                        <input type="range" id="w-cost" data-weight min="0" max="100" step="5" value="30">
+                    </label>
+                    <label class="field" for="w-safety">Safety <output id="w-safety-out" for="w-safety">25%</output>
+                        <input type="range" id="w-safety" data-weight min="0" max="100" step="5" value="25">
+                    </label>
+                    <label class="field" for="w-space">Space <output id="w-space-out" for="w-space">20%</output>
+                        <input type="range" id="w-space" data-weight min="0" max="100" step="5" value="20">
+                    </label>
+                    <label class="field" for="w-fuelw">Fuel use <output id="w-fuelw-out" for="w-fuelw">15%</output>
+                        <input type="range" id="w-fuelw" data-weight min="0" max="100" step="5" value="15">
+                    </label>
+                    <label class="field" for="w-resale">Resale value <output id="w-resale-out" for="w-resale">10%</output>
+                        <input type="range" id="w-resale" data-weight min="0" max="100" step="5" value="10">
+                    </label>
+                </div>
+                <div>
+                    <h3 class="chart-title">Weighted score (1 is the best possible)</h3>
+                    <div class="chart is-drawn" id="score-bars"></div>
+                    <p class="explorer-note" id="score-note" aria-live="polite"></p>
+                </div>
+            </div>
+            <noscript><p>This tool needs JavaScript.</p></noscript>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>From the Excel dashboard</h2>
+        <div class="gallery">
+                <figure class="shot">
+                    <img src="../assets/images/car-decision/money-left-by-year.png" alt="Excel line chart of monthly headroom by year. All four cars start positive; the Honda City and Proton X90 fall below zero in years 8 and 9." width="1040" height="378" loading="lazy">
+                    <figcaption>Money left each month by loan year. Two cars cross zero in year 8.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/images/car-decision/year1-cost-vs-budget.png" alt="Excel stacked columns of year 1 monthly cost by component for four cars, all below the RM2,100 budget line." width="709" height="378" loading="lazy">
+                    <figcaption>Year 1 costs against the RM2,100 budget. All four cars look affordable here.</figcaption>
+                </figure>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Limitations</h2>
+        <div class="callout">
+        <ul class="plain">
+            <li>The income was set by the assignment, and some inputs such as savings and servicing costs are my estimates. I used Claude to help with the assumptions.</li>
+            <li>Resale value is the least certain number. The Alza may hold its price partly because of long waiting lists.</li>
+            <li>I used claimed fuel figures. Real fuel use is usually higher.</li>
+            <li>The weights come from one family. Another family could reach a different answer.</li>
+        </ul>
+        </div>
+        <div class="project-buttons">
+            <a class="btn primary small" href="fuel-subsidy.html">See the fuel subsidy project</a>
+            <a class="btn small" href="../index.html#projects">Back to all projects</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; <span id="year">2026</span> Syeda Hafsa · <a href="../index.html">Home</a></p>
+    </div>
+</footer>
+
+<script src="../assets/js/main.js?v=8"></script>
+<script src="../assets/js/explorers.js?v=8"></script>
+</body>
+</html>
