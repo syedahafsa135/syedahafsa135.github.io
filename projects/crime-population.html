@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime and Population in Malaysia | Syeda Hafsa</title>
+    <meta name="description" content="Case study: joining national crime and population data from data.gov.my to compare crime risk between Malaysian states, with SQL, a visual ETL pipeline and a 10-chart interactive dashboard.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Crime and Population in Malaysia | Syeda Hafsa">
+    <meta property="og:description" content="Case study: joining national crime and population data from data.gov.my to compare crime risk between Malaysian states, with SQL, a visual ETL pipeline and a 10-chart interactive dashboard.">
+    <meta property="og:url" content="https://syedahafsa135.github.io/projects/crime-population.html">
+    <meta property="og:image" content="https://syedahafsa135.github.io/assets/images/crime/crime-rate-by-state.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=9">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+    <div class="container bar">
+        <a class="brand" href="../index.html">Syeda Hafsa</a>
+        <a class="back-link" href="../index.html#projects"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+    </div>
+</header>
+
+<main id="main" class="cs-body">
+
+<!-- 1. Header -->
+<section class="cs-head">
+    <div class="container">
+        <p class="eyebrow">Case study · End-to-end data pipeline and dashboard</p>
+        <h1>Crime and Population in Malaysia</h1>
+        <p class="lede">I joined national crime and population data to compare crime risk between Malaysian states, using SQL, a visual ETL pipeline and a 10-graph dashboard.</p>
+        <ul class="tech-tags" aria-label="Tags">
+            <li>SQL</li><li>ETL</li><li>Data Catalog</li><li>Parquet</li><li>Data Visualisation</li><li>Dashboard</li><li>Public Data</li>
+        </ul>
+        <dl class="cs-meta">
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Context</dt><dd>Master of Data Science coursework, Universiti Kebangsaan Malaysia (UKM)</dd></div>
+            <div><dt>Tools</dt><dd>Analytics Lab Cloud (storage, data catalog, SQL editor, visual ETL, dashboards), SQL, Parquet</dd></div>
+        </dl>
+    </div>
+</section>
+
+<!-- 2. The question -->
+<section class="section">
+    <div class="container">
+        <h2>The question</h2>
+        <p>Are the states with the most crimes also the states with the highest crime risk per person?</p>
+        <p>Crime counts alone make states with few people look safer than they may be. So the crime data had to be joined with population data.</p>
+    </div>
+</section>
+
+<!-- 3. Key numbers -->
+<section class="section">
+    <div class="container">
+        <h2>Key numbers</h2>
+        <div class="stats">
+            <div class="stat"><span class="stat-value">289,215</span><span class="stat-label">source rows (19,152 crime + 270,063 population)</span></div>
+            <div class="stat"><span class="stat-value">53.3%</span><span class="stat-label">fall in crime, 2016 to 2023</span></div>
+            <div class="stat"><span class="stat-value">213.7</span><span class="stat-label">crimes per 100,000 people in Kuala Lumpur, the highest rate in 2023</span></div>
+            <div class="stat"><span class="stat-value">10</span><span class="stat-label">transformations in the main ETL job</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Data -->
+<section class="section">
+    <div class="container">
+        <h2>Data</h2>
+        <ul class="plain">
+            <li><a href="https://data.gov.my/data-catalogue/crime_district" target="_blank" rel="noopener">Crimes by District and Crime Type</a>, Royal Malaysian Police.</li>
+            <li><a href="https://data.gov.my/data-catalogue/population_state" target="_blank" rel="noopener">Population Table: States</a>, Department of Statistics Malaysia.</li>
+        </ul>
+        <p class="credit">Both datasets are from <a href="https://data.gov.my" target="_blank" rel="noopener">data.gov.my</a> and are used under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> licence. The charts on this page use the tables my ETL job produced from them.</p>
+    </div>
+</section>
+
+<!-- 5. Pipeline -->
+<section class="section tint">
+    <div class="container">
+        <h2>Pipeline</h2>
+        <ol class="pipeline" aria-label="Pipeline, in order">
+            <li><span class="pipe-step">CSV files<small>2 public datasets</small></span></li>
+            <li><span class="pipe-step">Storage<small>raw files</small></span></li>
+            <li><span class="pipe-step">Crawler and Data Catalog<small>schemas found</small></span></li>
+            <li><span class="pipe-step">SQL exploration<small>5 queries</small></span></li>
+            <li><span class="pipe-step">ETL<small>clean, join, calculate</small></span></li>
+            <li><span class="pipe-step">Parquet tables<small>analysis-ready</small></span></li>
+            <li><span class="pipe-step">Dashboard<small>10 graphs</small></span></li>
+        </ol>
+        <h3 class="chart-title" style="margin-top:2rem">The ETL steps</h3>
+        <ol class="etl-list">
+            <li>Filter out total rows</li>
+            <li>Take the year from the date</li>
+            <li>Split violent and property crimes into columns</li>
+            <li>Match state names</li>
+            <li>Aggregate by state and year</li>
+            <li>Rename columns</li>
+            <li>Join on state and year</li>
+            <li>Calculate crimes per 100,000 people and property crime share</li>
+            <li>Drop duplicate keys</li>
+            <li>Convert CSV to Parquet</li>
+        </ol>
+        <details class="expand">
+            <summary>Show the ETL job screenshots</summary>
+            <div class="gallery">
+                <figure class="shot">
+                    <a href="../assets/images/crime/job1-prepare.png" target="_blank" rel="noopener"><img src="../assets/images/crime/job1-prepare.png" alt="Visual ETL job, first part: the crime data branch filters out total rows, extracts the year, adds violent and property crime columns, totals by state and renames the state column. The population branch keeps overall rows, extracts the year, matches state names and totals by state. All steps show a green tick." width="918" height="1685" loading="lazy"></a>
+                    <figcaption>Preparing both datasets: two branches, each step ticked green. Click to open full size.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <a href="../assets/images/crime/job1-join.png" target="_blank" rel="noopener"><img src="../assets/images/crime/job1-join.png" alt="Visual ETL job, second part: the two branches join, then crimes per 100k people and property crime share are calculated, duplicate keys are dropped and the result is saved as Parquet to a storage bucket." width="969" height="960" loading="lazy"></a>
+                    <figcaption>Joining, calculating the rates and saving as Parquet. Click to open full size.</figcaption>
+                </figure>
+            </div>
+        </details>
+    </div>
+</section>
+
+<!-- 6. Interactive dashboard -->
+<section class="section">
+    <div class="container">
+        <h2>Interactive dashboard</h2>
+        <p>The 10 graphs from my dashboard, rebuilt from the ETL output. Hover, tap or tab to a bar or point for its numbers, or open "Show the numbers" under a chart for the table.</p>
+        <noscript><p>The charts need JavaScript. The sentence under each chart gives its main result.</p></noscript>
+        <div class="dash-grid">
+            <article class="viz-card">
+                <h3><span class="chart-num">1</span>Total crimes in Malaysia, 2016 to 2023</h3>
+                <p class="chart-note">Number of crimes recorded, all states.</p>
+                <div class="viz" data-crime="c1"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Crime fell 53.3%, from 112,355 in 2016 to 52,444 in 2023, with a small 3.2% rise in the last year.</p>
+            </article>
+            <article class="viz-card">
+                <h3><span class="chart-num">2</span>Violent and property crimes by year</h3>
+                <p class="chart-note">Number of crimes, all states, 2016 to 2023.</p>
+                <ul class="legend"><li><span class="swatch q2"></span>Violent</li><li><span class="swatch q1"></span>Property</li></ul>
+                <div class="viz" data-crime="c2"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Property crime stayed at about 80% of all crimes, even as the total fell by half.</p>
+            </article>
+            <article class="viz-card">
+                <h3><span class="chart-num">3</span>Total crimes by state, 2023</h3>
+                <p class="chart-note">Number of crimes recorded in 2023.</p>
+                <div class="viz" data-crime="c3"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Selangor recorded 13,739 crimes, 26.2% of the national total.</p>
+            </article>
+            <article class="viz-card">
+                <h3><span class="chart-num">4</span>Crimes per 100,000 people by state, <span id="c4-year">2023</span></h3>
+                <p class="chart-note">Crimes divided by population. Choose a year from 2020, when the population series becomes comparable.</p>
+                <label class="field" for="rate-year">Year
+                    <select id="rate-year">
+                        <option value="2020">2020</option>
+                        <option value="2021">2021</option>
+                        <option value="2022">2022</option>
+                        <option value="2023" selected>2023</option>
+                    </select>
+                </label>
+                <div class="viz" data-crime="c4"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Per person, Kuala Lumpur (213.7), Kedah (208.6) and Pulau Pinang (203.3) rank above Selangor (190.6) in 2023.</p>
+            </article>
+            <article class="viz-card">
+                <h3><span class="chart-num">5</span>Crime rate in four states, 2020 to 2023</h3>
+                <p class="chart-note">Crimes per 100,000 people.</p>
+                <div class="legend-slot"></div>
+                <div class="viz" data-crime="c5"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Kuala Lumpur’s rate fell about 46% in three years, while Kedah’s rose from 193.8 to 208.6.</p>
+            </article>
+            <article class="viz-card">
+                <h3><span class="chart-num">6</span>Change in crime by state, 2016 to 2023 (%)</h3>
+                <p class="chart-note">Fall in the number of crimes from 2016 to 2023. Every bar is a fall.</p>
+                <div class="viz" data-crime="c6"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Crime fell in every state, most in Kuala Lumpur (−73.3%) and least in Sabah (−23.3%).</p>
+            </article>
+            <article class="viz-card">
+                <h3><span class="chart-num">7</span>Crimes by type, 2023</h3>
+                <p class="chart-note">Number of crimes. "Violent" is the data’s "assault" category.</p>
+                <div class="legend-slot"></div>
+                <div class="viz" data-crime="c7"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Other theft, break-ins and motorcycle theft made up 72.4% of crimes.</p>
+            </article>
+            <article class="viz-card">
+                <h3><span class="chart-num">8</span>Vehicle theft by type, 2016 to 2023</h3>
+                <p class="chart-note">Number of thefts a year.</p>
+                <div class="legend-slot"></div>
+                <div class="viz" data-crime="c8"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Motorcycle theft fell 69.5% but is still about three times car theft.</p>
+            </article>
+            <article class="viz-card">
+                <h3><span class="chart-num">9</span>Population and total crimes by state, 2023</h3>
+                <p class="chart-note">Each dot is a state. Population in thousands, crimes as a count.</p>
+                <div class="viz" data-crime="c9"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Population and crime are strongly related (correlation about 0.95), although Selangor influences this heavily.</p>
+            </article>
+            <article class="viz-card">
+                <h3><span class="chart-num">10</span>Top 10 police districts, property crime 2023</h3>
+                <p class="chart-note">Number of property crimes.</p>
+                <div class="legend-slot"></div>
+                <div class="viz" data-crime="c10"><p class="chart-error">Loading chart…</p></div>
+                <p class="insight">Five of the ten districts with the most property crime are in Selangor, led by Gombak (1,402).</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- 7. SQL highlight -->
+<section class="section tint">
+    <div class="container">
+        <h2>SQL highlight</h2>
+        <p>This query ranks the states by crime rate for 2023. It builds a crime table and a population table, matches Putrajaya and Labuan to the state the crime data counts them under, then joins and ranks.</p>
+        <ul class="tech-tags" aria-label="Techniques used">
+            <li>CTEs</li><li>JOIN</li><li>CASE</li><li>RANK window function</li>
+        </ul>
+        <div class="code-block"><div class="code-file">sql/02_crime_rate_by_state_2023.sql</div><pre><code class="lang-sql">WITH crime AS (
+  SELECT state, SUM(crimes) AS total_crimes
+  FROM crime_district
+  WHERE CAST("date" AS VARCHAR) LIKE '2023%'
+    AND state &lt;&gt; 'Malaysia' AND district = 'All' AND type = 'all'
+  GROUP BY state
+),
+pop AS (
+  SELECT CASE WHEN state = 'W.P. Putrajaya' THEN 'W.P. Kuala Lumpur'
+              WHEN state = 'W.P. Labuan' THEN 'Sabah'
+              ELSE state END AS state,
+         SUM(population) AS population_k
+  FROM population_state
+  WHERE CAST("date" AS VARCHAR) LIKE '2023%'
+    AND sex = 'both' AND age = 'overall' AND ethnicity = 'overall'
+  GROUP BY 1
+)
+SELECT c.state, c.total_crimes, ROUND(p.population_k, 1) AS population_k,
+       ROUND(c.total_crimes * 100.0 / p.population_k, 1) AS crimes_per_100k,
+       RANK() OVER (ORDER BY c.total_crimes / p.population_k DESC) AS rate_rank
+FROM crime c
+JOIN pop p ON c.state = p.state
+ORDER BY rate_rank;</code></pre></div>
+        <h3 class="chart-title" style="margin-top:2rem">The other queries</h3>
+        <div class="query-list">
+            <details>
+                <summary>The main ETL query: join crime and population by state and year</summary>
+                <div class="code-block"><div class="code-file">sql/06_etl_join_crime_population.sql</div><pre><code class="lang-sql">WITH crime AS (
+  SELECT state AS state_name,
+         CAST(SUBSTR(CAST("date" AS VARCHAR), 1, 4) AS INTEGER) AS crime_year,
+         SUM(CASE WHEN category = 'assault' THEN crimes ELSE 0 END) AS violent_crimes,
+         SUM(CASE WHEN category = 'property' THEN crimes ELSE 0 END) AS property_crimes,
+         SUM(crimes) AS total_crimes
+  FROM crime_district
+  WHERE state &lt;&gt; 'Malaysia' AND district = 'All' AND type = 'all'
+  GROUP BY 1, 2
+),
+pop AS (
+  SELECT CASE WHEN state = 'W.P. Putrajaya' THEN 'W.P. Kuala Lumpur'
+              WHEN state = 'W.P. Labuan' THEN 'Sabah'
+              ELSE state END AS state_name,
+         CAST(SUBSTR(CAST("date" AS VARCHAR), 1, 4) AS INTEGER) AS pop_year,
+         SUM(population) AS population_k
+  FROM population_state
+  WHERE sex = 'both' AND age = 'overall' AND ethnicity = 'overall'
+  GROUP BY 1, 2
+)
+SELECT c.state_name, c.crime_year, p.population_k,
+       c.violent_crimes, c.property_crimes, c.total_crimes,
+       ROUND(c.total_crimes * 100.0 / p.population_k, 1) AS crimes_per_100k,
+       ROUND(100.0 * c.property_crimes / c.total_crimes, 1) AS property_share_pct
+FROM crime c
+JOIN pop p ON c.state_name = p.state_name AND c.crime_year = p.pop_year
+ORDER BY c.crime_year, c.state_name;</code></pre></div>
+            </details>
+            <details>
+                <summary>National trend, with year-on-year change (LAG)</summary>
+                <div class="code-block"><div class="code-file">sql/01_national_trend.sql</div><pre><code class="lang-sql">WITH yearly AS (
+  SELECT CAST(SUBSTR(CAST("date" AS VARCHAR), 1, 4) AS INTEGER) AS yr,
+         SUM(crimes) AS total_crimes
+  FROM crime_district
+  WHERE state &lt;&gt; 'Malaysia' AND district = 'All' AND type = 'all'
+  GROUP BY 1
+)
+SELECT yr, total_crimes,
+       total_crimes - LAG(total_crimes) OVER (ORDER BY yr) AS yoy_change,
+       ROUND(100.0 * (total_crimes - LAG(total_crimes) OVER (ORDER BY yr))
+             / LAG(total_crimes) OVER (ORDER BY yr), 1) AS yoy_pct
+FROM yearly
+ORDER BY yr;</code></pre></div>
+            </details>
+            <details>
+                <summary>Change by state, 2016 to 2023 (conditional sums)</summary>
+                <div class="code-block"><div class="code-file">sql/03_change_by_state_2016_2023.sql</div><pre><code class="lang-sql">SELECT state,
+       SUM(CASE WHEN CAST("date" AS VARCHAR) LIKE '2016%' THEN crimes ELSE 0 END) AS crimes_2016,
+       SUM(CASE WHEN CAST("date" AS VARCHAR) LIKE '2023%' THEN crimes ELSE 0 END) AS crimes_2023,
+       ROUND(100.0 * (SUM(CASE WHEN CAST("date" AS VARCHAR) LIKE '2023%' THEN crimes ELSE 0 END)
+                    - SUM(CASE WHEN CAST("date" AS VARCHAR) LIKE '2016%' THEN crimes ELSE 0 END))
+             / SUM(CASE WHEN CAST("date" AS VARCHAR) LIKE '2016%' THEN crimes ELSE 0 END), 1) AS pct_change
+FROM crime_district
+WHERE state &lt;&gt; 'Malaysia' AND district = 'All' AND type = 'all'
+GROUP BY state
+ORDER BY pct_change;</code></pre></div>
+            </details>
+            <details>
+                <summary>Share of each crime type, overall and within its category</summary>
+                <div class="code-block"><div class="code-file">sql/04_crime_type_share_2023.sql</div><pre><code class="lang-sql">SELECT category, type, SUM(crimes) AS crimes,
+       ROUND(100.0 * SUM(crimes) / SUM(SUM(crimes)) OVER (), 1) AS pct_of_all,
+       ROUND(100.0 * SUM(crimes) / SUM(SUM(crimes)) OVER (PARTITION BY category), 1) AS pct_of_category
+FROM crime_district
+WHERE state = 'Malaysia' AND type &lt;&gt; 'all'
+  AND CAST("date" AS VARCHAR) LIKE '2023%'
+GROUP BY category, type
+ORDER BY crimes DESC;</code></pre></div>
+            </details>
+            <details>
+                <summary>Top 10 districts for property crime (RANK, PARTITION BY)</summary>
+                <div class="code-block"><div class="code-file">sql/05_top_districts_2023.sql</div><pre><code class="lang-sql">WITH ranked AS (
+  SELECT state, district, crimes,
+         RANK() OVER (ORDER BY crimes DESC) AS national_rank,
+         RANK() OVER (PARTITION BY state ORDER BY crimes DESC) AS rank_in_state
+  FROM crime_district
+  WHERE CAST("date" AS VARCHAR) LIKE '2023%'
+    AND category = 'property' AND type = 'all'
+    AND state &lt;&gt; 'Malaysia' AND district &lt;&gt; 'All'
+)
+SELECT national_rank, district, state, crimes, rank_in_state
+FROM ranked
+WHERE national_rank &lt;= 10
+ORDER BY national_rank;</code></pre></div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- 8. Problems solved -->
+<section class="section">
+    <div class="container">
+        <h2>Problems solved</h2>
+        <ol class="steps">
+            <li><strong>Double counting</strong><span>Both files mix total rows with detail rows, so totals were filtered out first.</span></li>
+            <li><strong>Different state lists</strong><span>The crime data includes Putrajaya under Kuala Lumpur and Labuan under Sabah, but the population data lists them separately. They were combined before the join.</span></li>
+            <li><strong>Unreadable labels</strong><span>Long crime type names hid a line in a chart legend, so names were shortened in the ETL job.</span></li>
+        </ol>
+    </div>
+</section>
+
+<!-- 9. Limitations -->
+<section class="section">
+    <div class="container">
+        <h2>Limitations</h2>
+        <div class="callout">
+        <ul class="plain">
+            <li>Unreported crimes are not included, and the crime data ends in 2023.</li>
+            <li>Rates are compared only from 2020, because the population series jumps between 2019 and 2020.</li>
+            <li>Kuala Lumpur’s rate counts residents only, not commuters or visitors.</li>
+            <li>The charts show patterns, not causes.</li>
+        </ul>
+        </div>
+    </div>
+</section>
+
+<!-- 10. My role -->
+<section class="section">
+    <div class="container">
+        <h2>My role</h2>
+        <p>I did all of this project myself. I loaded the raw files into storage, catalogued them with a crawler and explored them in SQL. I built the ETL jobs that clean, join and convert the data, and I designed the 10-chart dashboard and wrote the findings.</p>
+        <div class="project-buttons">
+            <a class="btn small" href="https://github.com/syedahafsa135/crime-population-malaysia" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> SQL and data on GitHub</a>
+            <a class="btn primary small" href="bidara-allocation.html">Next: Bidara stock allocation</a>
+            <a class="btn small" href="../index.html#projects">Back to all projects</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; <span id="year">2026</span> Syeda Hafsa · <a href="../index.html">Home</a></p>
+    </div>
+</footer>
+
+<script src="../assets/js/main.js?v=9"></script>
+<script src="../assets/js/crime-dashboard.js?v=9"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="../assets/css/style.css?v=8">
+    <link rel="stylesheet" href="../assets/css/style.css?v=9">
 </head>
 <body>
 
@@ -46,13 +46,12 @@
 
 <section class="cs-head">
     <div class="container">
-        <p class="eyebrow">Case study · Predictive modelling · Optimisation · Group project</p>
+        <p class="eyebrow">Case study · Predictive modelling · Optimisation</p>
         <h1>Who should get a fuel subsidy when the budget runs out?</h1>
         <p class="lede">A system that predicts which households will struggle with fuel costs, then decides who gets help and how much, within RM120,000 and a set of fairness rules.</p>
         <p class="aside">RM120,000, 435 eligible households, zero ringgit left over.</p>
         <dl class="cs-meta">
             <div><dt>Context</dt><dd>TTTU6314 Business Intelligence and Analytics, UKM</dd></div>
-            <div><dt>Team</dt><dd>4 people</dd></div>
             <div><dt>My role</dt><dd>RapidMiner analysis and predictive modelling; presenter for the pitch and Q&amp;A</dd></div>
             <div><dt>Tools</dt><dd>RapidMiner, Excel, OpenSolver, PowerPoint</dd></div>
         </dl>
@@ -68,12 +67,12 @@
 
 <section class="section">
     <div class="container">
-        <h2>What we did, and what I did</h2>
+        <h2>How it works</h2>
         <ol class="steps">
-            <li><strong>Prepare the data (me)</strong><span>500 simulated households, 12 columns, no missing values. I added 11 columns in RapidMiner and log-transformed income and fuel burden, because both were very skewed.</span></li>
-            <li><strong>Predict hardship (me)</strong><span>I trained a linear regression on 7 household features to predict fuel burden, then turned it into a probability that fuel takes 10% or more of income. I left fuel litres out, because burden is calculated from them.</span></li>
-            <li><strong>Optimise the payments (team)</strong><span>A model with 1,000 decision variables picks who is funded and how much they get: RM600, plus a top-up of up to RM600 that grows with severity. At least 60% of the money must go to B40.</span></li>
-            <li><strong>Test it (team, plus my own checks)</strong><span>We ran 15 scenarios and a fairness review. In my individual version I added a calibration check and a tougher rule for the model to beat.</span></li>
+            <li><strong>Prepare the data</strong><span>500 simulated households, 12 columns, no missing values. I added 11 columns in RapidMiner and log-transformed income and fuel burden, because both were very skewed.</span></li>
+            <li><strong>Predict hardship</strong><span>I trained a linear regression on 7 household features to predict fuel burden, then turned it into a probability that fuel takes 10% or more of income. I left fuel litres out, because burden is calculated from them.</span></li>
+            <li><strong>Optimise the payments</strong><span>A model with 1,000 decision variables picks who is funded and how much they get: RM600, plus a top-up of up to RM600 that grows with severity. At least 60% of the money must go to B40.</span></li>
+            <li><strong>Test it</strong><span>15 scenarios and a fairness review. I also added a calibration check and a tougher rule for the model to beat.</span></li>
         </ol>
     </div>
 </section>
@@ -103,11 +102,11 @@
             <span class="finding-num" aria-hidden="true">02</span>
             <div>
                 <h3>Optimisation beat every simple rule, with the same money</h3>
-                <p>Our total benefit score was 106,812.62. Paying a flat RM600 down the hardship ranking scored 100,902. A flat RM1,200 scored 104,936. I also wrote a tougher rule that pays RM600 plus the full top-up in ranking order. It funded 130 households, left RM255 unspent and scored 106,076.</p>
+                <p>The optimised plan scored 106,812.62 in total benefit. Paying a flat RM600 down the hardship ranking scored 100,902. A flat RM1,200 scored 104,936. I also wrote a tougher rule that pays RM600 plus the full top-up in ranking order. It funded 130 households, left RM255 unspent and scored 106,076.</p>
                 <h4 class="chart-title">How much better the optimised plan scored (%)</h4>
                 <p class="chart-note">Gain in total hardship-weighted benefit over each rule, same RM120,000.</p>
                 <div class="chart" data-chart="tf-gain"></div>
-                <p>We also solved a relaxed version of the problem, which gives the highest score any plan could reach. It matched ours exactly, so the plan is proven optimal.</p>
+                <p>A relaxed version of the problem gives the highest score any plan could reach. It matched the plan’s score exactly, so the plan is proven optimal.</p>
             </div>
         </article>
 
@@ -132,7 +131,7 @@
             </label>
             <div class="kpis" id="scenario-kpis" aria-live="polite"></div>
             <p class="explorer-note" id="scenario-note" aria-live="polite"></p>
-            <p class="fine-print">These are the 15 results we solved and logged in Excel with OpenSolver. The page looks them up. It does not solve the model again. α sets how much a top-up ringgit is worth compared with a base ringgit.</p>
+            <p class="fine-print">These are the 15 results solved and logged in Excel with OpenSolver. The page looks them up. It does not solve the model again. α sets how much a top-up ringgit is worth compared with a base ringgit.</p>
             <noscript><p>This tool needs JavaScript.</p></noscript>
         </div>
     </div>
@@ -173,7 +172,7 @@
         <div class="callout">
         <ul class="plain">
             <li>The households are simulated, so this shows how the method works, not real outcomes.</li>
-            <li>The data has no hardship label. We defined it as spending 10% or more of income on fuel, and the results depend on that line.</li>
+            <li>The data has no hardship label. Hardship is defined as spending 10% or more of income on fuel, and the results depend on that line.</li>
             <li>Predictions can be wrong for one household. One family with a 14.7% burden narrowly missed out while another at 5.9% was funded.</li>
             <li>58 of the 190 households in hardship were not reached, because the budget ran out.</li>
         </ul>
@@ -194,7 +193,7 @@
     </div>
 </footer>
 
-<script src="../assets/js/main.js?v=8"></script>
-<script src="../assets/js/explorers.js?v=8"></script>
+<script src="../assets/js/main.js?v=9"></script>
+<script src="../assets/js/explorers.js?v=9"></script>
 </body>
 </html>

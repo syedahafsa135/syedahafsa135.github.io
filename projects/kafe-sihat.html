@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="../assets/css/style.css?v=8">
+    <link rel="stylesheet" href="../assets/css/style.css?v=9">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
     <div class="container">
         <p class="eyebrow">Case study · Business analytics · Pricing</p>
         <h1>What should a curry puff cost?</h1>
-        <p class="lede">A hospital café needs at least RM6,000 a week from its curry puffs but wants them to stay affordable. We used 104 weeks of sales to predict what happens at RM1.20, RM1.50 and RM1.80.</p>
+        <p class="lede">A hospital café needs at least RM6,000 a week from its curry puffs but wants them to stay affordable. This model uses 104 weeks of sales to predict what happens at RM1.20, RM1.50 and RM1.80.</p>
         <p class="aside">the busiest kitchen turned out to be the least profitable one.</p>
         <dl class="cs-meta">
             <div><dt>Context</dt><dd>Business Analytics coursework, UKM, Phase 1</dd></div>
@@ -67,12 +67,12 @@
 
 <section class="section">
     <div class="container">
-        <h2>What we did</h2>
+        <h2>How the model works</h2>
         <ol class="steps">
-            <li><strong>Model demand</strong><span>We fitted a straight line to 104 weeks of prices and sales (R² 0.926). Each extra RM0.10 loses about 433 puffs a week.</span></li>
-            <li><strong>Find the real cost</strong><span>The café assumed RM0.38 a puff for processing. That predicted 65% more profit than it really earned, so we rejected it and compared four cost curves.</span></li>
+            <li><strong>Model demand</strong><span>A straight line fitted to 104 weeks of prices and sales (R² 0.926). Each extra RM0.10 loses about 433 puffs a week.</span></li>
+            <li><strong>Find the real cost</strong><span>The café assumed RM0.38 a puff for processing. That predicted 65% more profit than it really earned, so it was rejected and four cost curves were compared.</span></li>
             <li><strong>Build the profit model</strong><span>Price drives sales, sales drive cost, and both drive profit. Every input sits in one place in Excel, so changing one updates everything.</span></li>
-            <li><strong>Check it, then test three prices</strong><span>At RM1.20 the model is within 0.2% of actual sales and 1.6% of reported profit. We then tested each price with uncertainty ranges and rising costs.</span></li>
+            <li><strong>Check it, then test three prices</strong><span>At RM1.20 the model is within 0.2% of actual sales and 1.6% of reported profit. Each price was then tested with uncertainty ranges and rising costs.</span></li>
         </ol>
     </div>
 </section>
@@ -99,7 +99,7 @@
             <h3 class="chart-title">Predicted weekly profit at each price (RM)</h3>
             <div class="line-chart" id="price-chart"></div>
             <p class="explorer-note" id="price-warn" hidden>Above RM2.20 the model overstates demand, so real profit would likely be lower than shown.</p>
-            <p class="fine-print">This runs the same equations as our Excel model. The report evaluates RM1.20, RM1.50 and RM1.80 only.</p>
+            <p class="fine-print">This runs the same equations as the Excel model. The report evaluates RM1.20, RM1.50 and RM1.80 only.</p>
             <noscript><p>This tool needs JavaScript. The three main results are in the table below.</p></noscript>
         </div>
     </div>
@@ -135,7 +135,7 @@
                 <p>Processing cost per puff rises fast as the kitchen fills up: RM0.37 at 6,000 puffs a week, RM0.63 at 9,500. At today's price the extra puffs cost more to process than they bring in.</p>
                 <figure class="shot wide-shot">
                     <img src="../assets/images/kafe-sihat/processing-cost-curves.png" alt="Processing cost against puffs made, with four fitted curves. The order 3 polynomial, R squared 0.996, follows the actual records best; the old RM0.38 estimate falls far below them at high output." width="1400" height="840" loading="lazy">
-                    <figcaption>Actual processing cost and the curves we compared. The order-3 curve (R² 0.996) fits best.</figcaption>
+                    <figcaption>Actual processing cost and the four curves compared. The order-3 curve (R² 0.996) fits best.</figcaption>
                 </figure>
             </div>
         </article>
@@ -144,7 +144,7 @@
             <span class="finding-num" aria-hidden="true">02</span>
             <div>
                 <h3>Customers respond to price in a steady, predictable way</h3>
-                <p>The straight line explains 92.6% of the variation in weekly sales. A curved line added almost nothing (R² 0.928), so we kept the simple one.</p>
+                <p>The straight line explains 92.6% of the variation in weekly sales. A curved line added almost nothing (R² 0.928), so the simple one was kept.</p>
                 <figure class="shot wide-shot">
                     <img src="../assets/images/kafe-sihat/demand-vs-price.png" alt="Scatter of weekly sales against price for normal, promotion and price trial weeks, with a falling linear trendline, R squared 0.926." width="1400" height="800" loading="lazy">
                     <figcaption>104 weeks of sales against price, with the fitted line.</figcaption>
@@ -156,7 +156,7 @@
             <span class="finding-num" aria-hidden="true">03</span>
             <div>
                 <h3>RM1.50 works, but with little room for error</h3>
-                <p>RM1.50 meets the profit target and the price request. Its margin is only RM300 to RM600, and a cost rise of about 11% would wipe it out. RM1.80 is safer for profit, but sells 2,600 fewer puffs a week (27%). We gave the committee that trade-off to decide.</p>
+                <p>RM1.50 meets the profit target and the price request. Its margin is only RM300 to RM600, and a cost rise of about 11% would wipe it out. RM1.80 is safer for profit, but sells 2,600 fewer puffs a week (27%). The report leaves that trade-off to the committee.</p>
                 <figure class="shot wide-shot">
                     <img src="../assets/images/kafe-sihat/profit-by-price.png" alt="Predicted weekly profit of RM3,544, RM6,615 and RM8,176 at the three prices, with error bars and the RM6,000 target line." width="1400" height="800" loading="lazy">
                     <figcaption>Predicted profit at each price, with the range covering about 95% of weeks.</figcaption>
@@ -183,7 +183,7 @@
         <ul class="plain">
             <li>The case and its data are fictional, written for teaching.</li>
             <li>The price response comes from two-week trials. Customers may react differently over a full year.</li>
-            <li>We assumed all four outlets accept the same price and that costs stay at 2026 levels.</li>
+            <li>It assumes all four outlets accept the same price and that costs stay at 2026 levels.</li>
             <li>This is Phase 1. A smaller puff and changes to other menu items were out of scope.</li>
         </ul>
         </div>
@@ -203,7 +203,7 @@
     </div>
 </footer>
 
-<script src="../assets/js/main.js?v=8"></script>
-<script src="../assets/js/explorers.js?v=8"></script>
+<script src="../assets/js/main.js?v=9"></script>
+<script src="../assets/js/explorers.js?v=9"></script>
 </body>
 </html>

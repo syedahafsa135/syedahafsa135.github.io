@@ -260,6 +260,60 @@
                 ['Groups', 37.47], ['Corporate', 47.51], ['Complementary', 83.95]
             ],
             tip: function (r) { return r[0] + ' pays €' + r[1].toFixed(2) + ' a night less than Online TA on average'; }
+        },
+        /* Bidara (Bidara workbook: Forecast T1, Dashboard, Analysis C1) */
+        'bd-forecast': {
+            type: 'bars', digits: 2, valueName: 'Average error, 2022 (%)',
+            rows: [['F2 Average of last 6 months', 7.19], ['F1 Average of last 3 months (chosen)', 7.23], ['F3 Last month only', 8.26],
+                ['F4 Same month last year', 8.45], ['F5 Last year × growth', 14.10], ['F6 Past Januaries', 20.93]],
+            tip: function (r) {
+                return r[0] + ': ' + r[1].toFixed(2) + '% average error' +
+                    (r[0].indexOf('F6') === 0 ? ' (could only be tested on January 2022)' : ' when tested on each month of 2022');
+            }
+        },
+        'bd-fill': {
+            type: 'grouped', digits: 1, max: 100, styles: ['s3', 's1'],
+            series: ['Solver’s best plan', 'Fair plan'],
+            rows: [['Federal Territories', 93.5, 80.2], ['Johor', 90.2, 80.0], ['Kedah', 84.6, 79.7], ['Kelantan', 85.3, 80.1],
+                ['Malacca', 84.9, 79.9], ['Negeri Sembilan', 84.9, 79.8], ['Pahang', 84.9, 79.9], ['Penang', 85.3, 80.2],
+                ['Perak', 84.8, 79.8], ['Perlis', 84.2, 79.4], ['Selangor', 66.9, 80.2], ['Terengganu', 50.0, 79.6]]
+        },
+        'bd-product': {
+            type: 'bars', digits: 0, max: 100, valueName: 'Share of demand sent (%)',
+            rows: [['Pati bidara', 90], ['Kopi bidara', 90], ['Teh bidara', 90], ['Koko bidara', 90], ['Sabun gel bidara', 90],
+                ['Syampu bidara', 90], ['Minyak bidara', 61], ['Sabun buku bidara', 50]],
+            tip: function (r) {
+                var u = { 'Pati bidara': [3840, 4267], 'Kopi bidara': [11536, 12818], 'Teh bidara': [12545, 13939], 'Koko bidara': [10245, 11384],
+                    'Sabun gel bidara': [19074, 21194], 'Syampu bidara': [6426, 7140], 'Minyak bidara': [10360, 16982], 'Sabun buku bidara': [6423, 12838] }[r[0]];
+                return r[0] + ': ' + u[0].toLocaleString('en-US') + ' of ' + u[1].toLocaleString('en-US') + ' units forecast';
+            }
+        },
+        'bd-revenue': {
+            type: 'bars', digits: 2, valueName: 'Revenue (RM million)',
+            rows: [['2019', 13.30], ['2020', 14.16], ['2021', 16.56], ['2022', 16.14]],
+            tip: function (r) { return r[0] + ': RM' + r[1].toFixed(2) + ' million in sales'; }
+        },
+        /* Credit card default (notebook outputs: table 6 and table 7) */
+        'cc-test': {
+            type: 'grouped', digits: 3, max: 1, styles: ['s3', 's1'],
+            series: ['Random Forest', 'Gradient Boosting (final)'],
+            rows: [['ROC-AUC', 0.779, 0.780], ['Recall', 0.587, 0.638], ['Precision', 0.500, 0.447], ['F1', 0.540, 0.525]]
+        },
+        'cc-gap': {
+            type: 'bars', digits: 3, valueName: 'Train AUC minus test AUC',
+            rows: [['Random Forest', 0.114], ['Gradient Boosting (final)', 0.027], ['Logistic Regression', 0.009]],
+            tip: function (r) { return r[0] + ': training AUC is ' + r[1].toFixed(3) + ' higher than test AUC'; }
+        },
+        /* Crime and population (ETL output tables) */
+        'cr-rate': {
+            type: 'bars', digits: 1, valueName: 'Crimes per 100,000 people, 2023',
+            rows: [['Kuala Lumpur', 213.7], ['Kedah', 208.6], ['Pulau Pinang', 203.3], ['Selangor', 190.6], ['Sarawak', 161.7], ['Negeri Sembilan', 154.7]],
+            tip: function (r) { return r[0] + ': ' + r[1].toFixed(1) + ' crimes per 100,000 people in 2023'; }
+        },
+        'cr-count': {
+            type: 'bars', digits: 0, valueName: 'Crimes, 2023',
+            rows: [['Selangor', 13739], ['Johor', 5330], ['Kedah', 4567], ['Kuala Lumpur', 4540], ['Sabah', 4117], ['Sarawak', 4045]],
+            tip: function (r) { return r[0] + ': ' + r[1].toLocaleString('en-US') + ' crimes in 2023'; }
         }
     };
 
