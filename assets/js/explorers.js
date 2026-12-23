@@ -308,9 +308,48 @@
         renderYears();
     }
 
+    /* ==========================================================
+       4. Bidara: what-if switcher (Scenarios sheet, main plan and S1 to S6)
+       [name, stock limit, delivery limit, minimum service, units sent, revenue, limits fully used, takeaway]
+       ========================================================== */
+    var BD = [
+        ['Main plan', 0.9, 0.8, 0.5, 80449, 1186031, 'Delivery and 6 products', 'Stock capped at 90% of each product’s demand, delivery at 80% of all demand, and every state gets at least 50%.'],
+        ['S1 Stock limit 80%', 0.8, 0.8, 0.5, 80447, 1089805, 'Stock of all 8 products', 'Less stock costs the most revenue of any change: RM96,226.'],
+        ['S2 Stock limit 100%', 1, 0.8, 0.5, 80449, 1258944, 'Delivery and 5 products', 'More stock adds RM72,913, even with the same delivery space.'],
+        ['S3 Delivery limit 70%', 0.9, 0.7, 0.5, 70393, 1111184, 'Delivery and 5 products', 'About 10,000 fewer units can be sent, and revenue falls by RM74,847.'],
+        ['S4 Delivery limit 90%', 0.9, 0.9, 0.5, 90503, 1226039, 'Stock of all 8 products', 'More delivery space adds RM40,008, but then stock runs out for every product.'],
+        ['S5 Minimum service 40%', 0.9, 0.8, 0.4, 80449, 1188599, 'Delivery and 6 products', 'A lower minimum for each state adds only RM2,568.'],
+        ['S6 Minimum service 60%', 0.9, 0.8, 0.6, 80449, 1180106, 'Delivery and 5 products', 'A higher minimum for each state costs only RM5,925.']
+    ];
+
+    function bidara() {
+        var sel = $('bd-scenario');
+        if (!sel) return;
+        BD.forEach(function (s, i) {
+            var o = el('option', null, s[0]);
+            o.value = i;
+            sel.appendChild(o);
+        });
+        var base = BD[0];
+        function pct(v) { return Math.round(v * 100) + '%'; }
+        function render() {
+            var s = BD[+sel.value], isBase = s === base, d = s[5] - base[5];
+            $('bd-kpis').replaceChildren(
+                tile('revenue', rm(s[5]), isBase ? 'the plan I recommended' : (d >= 0 ? '+' : '−') + rm(Math.abs(d)) + ' vs main plan'),
+                tile('units sent', num(s[4]), isBase ? 'the full delivery capacity' : (s[4] === base[4] ? 'same as main plan' : (s[4] > base[4] ? '+' : '−') + num(Math.abs(s[4] - base[4])) + ' units')),
+                tile('limits', pct(s[1]) + ' / ' + pct(s[2]) + ' / ' + pct(s[3]), 'stock / delivery / minimum service'),
+                tile('limits fully used', s[6], null)
+            );
+            $('bd-note').textContent = s[7];
+        }
+        sel.addEventListener('change', render);
+        render();
+    }
+
     subsidy();
     kafe();
     car();
+    bidara();
 
     // Let the page scripts and tests reuse the same formulas
     window.portfolioModels = { kafe: ksModel, carScore: function (i, w) { return score(CARS[i], w); } };

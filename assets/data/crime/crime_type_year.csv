@@ -1,0 +1,97 @@
+crime_year,category,crime_type,crimes
+2016,assault,causing injury,5531
+2016,assault,murder,456
+2016,assault,rape,1886
+2016,assault,robbery gang armed,65
+2016,assault,robbery gang unarmed,10907
+2016,assault,robbery solo armed,19
+2016,assault,robbery solo unarmed,3463
+2016,property,break in,18760
+2016,property,theft lorry,3050
+2016,property,theft motorcar,10607
+2016,property,theft motorcycle,34754
+2016,property,theft other,22857
+2017,assault,causing injury,5024
+2017,assault,murder,379
+2017,assault,rape,1835
+2017,assault,robbery gang armed,31
+2017,assault,robbery gang unarmed,9779
+2017,assault,robbery solo armed,3
+2017,assault,robbery solo unarmed,4315
+2017,property,break in,16201
+2017,property,theft lorry,2102
+2017,property,theft motorcar,8480
+2017,property,theft motorcycle,31577
+2017,property,theft other,19444
+2018,assault,causing injury,4660
+2018,assault,murder,323
+2018,assault,rape,1648
+2018,assault,robbery gang armed,31
+2018,assault,robbery gang unarmed,6543
+2018,assault,robbery solo armed,9
+2018,assault,robbery solo unarmed,3688
+2018,property,break in,15742
+2018,property,theft lorry,1761
+2018,property,theft motorcar,7413
+2018,property,theft motorcycle,26779
+2018,property,theft other,20065
+2019,assault,causing injury,4712
+2019,assault,murder,310
+2019,assault,rape,1738
+2019,assault,robbery gang armed,21
+2019,assault,robbery gang unarmed,6058
+2019,assault,robbery solo armed,9
+2019,assault,robbery solo unarmed,3641
+2019,property,break in,16497
+2019,property,theft lorry,1549
+2019,property,theft motorcar,6817
+2019,property,theft motorcycle,22501
+2019,property,theft other,19603
+2020,assault,causing injury,4118
+2020,assault,murder,253
+2020,assault,rape,1582
+2020,assault,robbery gang armed,6
+2020,assault,robbery gang unarmed,2992
+2020,assault,robbery solo armed,5
+2020,assault,robbery solo unarmed,4323
+2020,property,break in,14040
+2020,property,theft lorry,921
+2020,property,theft motorcar,4599
+2020,property,theft motorcycle,16059
+2020,property,theft other,16725
+2021,assault,causing injury,4063
+2021,assault,murder,243
+2021,assault,rape,1553
+2021,assault,robbery gang armed,5
+2021,assault,robbery gang unarmed,3071
+2021,assault,robbery solo armed,2
+2021,assault,robbery solo unarmed,2558
+2021,property,break in,11352
+2021,property,theft lorry,639
+2021,property,theft motorcar,2849
+2021,property,theft motorcycle,9944
+2021,property,theft other,16695
+2022,assault,causing injury,3807
+2022,assault,murder,240
+2022,assault,rape,1712
+2022,assault,robbery gang armed,16
+2022,assault,robbery gang unarmed,2432
+2022,assault,robbery solo armed,7
+2022,assault,robbery solo unarmed,2134
+2022,property,break in,10585
+2022,property,theft lorry,718
+2022,property,theft motorcar,3271
+2022,property,theft motorcycle,10457
+2022,property,theft other,15434
+2023,assault,causing injury,3693
+2023,assault,murder,258
+2023,assault,rape,1914
+2023,assault,robbery gang armed,30
+2023,assault,robbery gang unarmed,2578
+2023,assault,robbery solo armed,13
+2023,assault,robbery solo unarmed,1967
+2023,property,break in,11557
+2023,property,theft lorry,764
+2023,property,theft motorcar,3245
+2023,property,theft motorcycle,10588
+2023,property,theft other,15837

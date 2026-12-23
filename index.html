@@ -39,7 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <!-- When you change style.css or main.js, bump ?v= here and on every page in projects/ -->
-    <link rel="stylesheet" href="assets/css/style.css?v=8">
+    <link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
 
@@ -113,7 +113,7 @@
                 <div class="avatar" aria-hidden="true" hidden>SH</div>
             </div>
             <div class="about-text">
-                <p>I studied Computer and Information Systems Engineering at NED University in Karachi because I wanted to know how systems work end to end. My final year team project put a camera feed in charge of spotting falls, fires and weapons. My part was training the fall and jump model and wiring up live event logging.</p>
+                <p>I studied Computer and Information Systems Engineering at NED University in Karachi because I wanted to know how systems work end to end. My final year project put a camera feed in charge of spotting falls, fires and weapons. I trained the fall and jump model and wired up live event logging.</p>
                 <p>Somewhere along the way the data became the interesting part. I've built regression and classification models, Power BI dashboards and a full statistics project in R. Now I'm doing a Master of Data Science at Universiti Kebangsaan Malaysia, where my loan default study compares five classifiers with statistical tests rather than a single lucky score.</p>
                 <p>I also write about computer vision on LinkedIn, because explaining a technique is the fastest way to find out whether I understand it. Internships at Technocolabs, Getz Pharma and the Karachi Development Authority showed me the other half of the job: documenting systems, reporting upward and explaining technical choices to people who don't need the maths.</p>
 
@@ -141,7 +141,10 @@
 
         <div class="dash">
             <div class="tabs" role="tablist" aria-label="Choose a project">
-                <button class="tab" role="tab" id="tab-subsidy" aria-controls="panel-subsidy" aria-selected="true" type="button">Fuel subsidy</button>
+                <button class="tab" role="tab" id="tab-crime" aria-controls="panel-crime" aria-selected="true" type="button">Crime rates</button>
+                <button class="tab" role="tab" id="tab-bidara" aria-controls="panel-bidara" aria-selected="false" tabindex="-1" type="button">Stock allocation</button>
+                <button class="tab" role="tab" id="tab-subsidy" aria-controls="panel-subsidy" aria-selected="false" tabindex="-1" type="button">Fuel subsidy</button>
+                <button class="tab" role="tab" id="tab-credit" aria-controls="panel-credit" aria-selected="false" tabindex="-1" type="button">Credit default</button>
                 <button class="tab" role="tab" id="tab-kafe" aria-controls="panel-kafe" aria-selected="false" tabindex="-1" type="button">Café pricing</button>
                 <button class="tab" role="tab" id="tab-carchoice" aria-controls="panel-carchoice" aria-selected="false" tabindex="-1" type="button">Car choice</button>
                 <button class="tab" role="tab" id="tab-loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1" type="button">Loan default</button>
@@ -154,11 +157,71 @@
                 <button class="tab" role="tab" id="tab-mouse" aria-controls="panel-mouse" aria-selected="false" tabindex="-1" type="button">Virtual mouse</button>
             </div>
 
+            <!-- Crime and population (source: ETL output tables, assets/data/crime/) -->
+            <div class="panel" role="tabpanel" id="panel-crime" aria-labelledby="tab-crime" tabindex="0">
+                <div class="panel-head">
+                    <h3>Are the states with the most crime the riskiest per person?</h3>
+                    <p>Crime data from the Royal Malaysian Police joined to state population data, 2016 to 2023. Both from data.gov.my.</p>
+                </div>
+                <div class="kpis">
+                    <div class="kpi"><span class="kpi-value">289,215</span><span class="kpi-label">source rows joined</span></div>
+                    <div class="kpi"><span class="kpi-value">53.3%</span><span class="kpi-label">fall in crime, 2016 to 2023</span></div>
+                    <div class="kpi"><span class="kpi-value">213.7</span><span class="kpi-label">crimes per 100,000 people in Kuala Lumpur, the highest in 2023</span></div>
+                    <div class="kpi"><span class="kpi-value">10</span><span class="kpi-label">transformations in the ETL job</span></div>
+                </div>
+                <div class="charts">
+                    <div class="chart-card">
+                        <h4>Most crimes, 2023</h4>
+                        <p class="chart-note">Number of crimes. The six highest states.</p>
+                        <div class="chart" data-chart="cr-count"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Highest crime rate, 2023</h4>
+                        <p class="chart-note">Crimes per 100,000 people. Per person, Selangor drops to fourth.</p>
+                        <div class="chart" data-chart="cr-rate"></div>
+                    </div>
+                </div>
+                <div class="panel-foot">
+                    <a href="projects/crime-population.html">See the full 10-chart dashboard →</a>
+                    <a href="https://github.com/syedahafsa135/crime-population-malaysia" target="_blank" rel="noopener">SQL on GitHub</a>
+                </div>
+            </div>
+
+            <!-- Bidara (source: Bidara workbook, sheets Forecast, Dashboard, Scenarios and Demand_Test) -->
+            <div class="panel" role="tabpanel" id="panel-bidara" aria-labelledby="tab-bidara" tabindex="0" hidden>
+                <div class="panel-head">
+                    <h3>How should a company share stock it doesn't have enough of?</h3>
+                    <p>8 products, 12 states, and only 80% of January's demand can be delivered. Forecast and integer optimisation in Excel.</p>
+                </div>
+                <div class="kpis">
+                    <div class="kpi"><span class="kpi-value">RM1,186,031</span><span class="kpi-label">best revenue, from 80,449 units</span></div>
+                    <div class="kpi"><span class="kpi-value">7.2%</span><span class="kpi-label">average forecast error on 2022</span></div>
+                    <div class="kpi"><span class="kpi-value">79–80%</span><span class="kpi-label">of demand supplied in every state</span></div>
+                    <div class="kpi"><span class="kpi-value">RM200</span><span class="kpi-label">lost by the fair plan if demand is 10% lower</span></div>
+                </div>
+                <div class="charts">
+                    <div class="chart-card">
+                        <h4>Forecast error by method (%)</h4>
+                        <p class="chart-note">Tested on every month of 2022. Lower is better.</p>
+                        <div class="chart" data-chart="bd-forecast"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Sales by year (RM million)</h4>
+                        <p class="chart-note">54,144 sales records, 2019 to 2022.</p>
+                        <div class="chart" data-chart="bd-revenue"></div>
+                    </div>
+                </div>
+                <div class="panel-foot">
+                    <a href="projects/bidara-allocation.html">Read the case study and try 6 what-ifs →</a>
+                    <a href="https://github.com/syedahafsa135/bidara-inventory-allocation" target="_blank" rel="noopener">Excel model on GitHub</a>
+                </div>
+            </div>
+
             <!-- Fuel subsidy (source: TFSRS workbook, sheets Dashboard, Scenarios and My_Extensions) -->
-            <div class="panel" role="tabpanel" id="panel-subsidy" aria-labelledby="tab-subsidy" tabindex="0">
+            <div class="panel" role="tabpanel" id="panel-subsidy" aria-labelledby="tab-subsidy" tabindex="0" hidden>
                 <div class="panel-head">
                     <h3>Who should get a fuel subsidy from a fixed RM120,000?</h3>
-                    <p>4-person group project. I did the RapidMiner analysis and predictive modelling. 500 simulated households, 435 eligible.</p>
+                    <p>I did the RapidMiner analysis and predictive modelling, and presented the pitch. 500 simulated households, 435 eligible.</p>
                 </div>
                 <div class="kpis">
                     <div class="kpi"><span class="kpi-value">143</span><span class="kpi-label">households funded</span></div>
@@ -238,6 +301,36 @@
                 </div>
                 <div class="panel-foot">
                     <a href="projects/car-decision.html">Read the case study and change the weights →</a>
+                </div>
+            </div>
+
+            <!-- Credit card default (source: notebook outputs, tables 6 and 7) -->
+            <div class="panel" role="tabpanel" id="panel-credit" aria-labelledby="tab-credit" tabindex="0" hidden>
+                <div class="panel-head">
+                    <h3>Which credit card clients will miss their next payment?</h3>
+                    <p>Three tuned models on 29,965 clients, scored once on 8,990 test clients.</p>
+                </div>
+                <div class="kpis">
+                    <div class="kpi"><span class="kpi-value">0.780</span><span class="kpi-label">test ROC-AUC, Gradient Boosting</span></div>
+                    <div class="kpi"><span class="kpi-value">64%</span><span class="kpi-label">of defaulters caught (recall)</span></div>
+                    <div class="kpi"><span class="kpi-value">0.027</span><span class="kpi-label">train–test AUC gap</span></div>
+                    <div class="kpi"><span class="kpi-value">22.1%</span><span class="kpi-label">of clients default</span></div>
+                </div>
+                <div class="charts">
+                    <div class="chart-card">
+                        <h4>The two best models on the test set</h4>
+                        <p class="chart-note">Same AUC, but Gradient Boosting catches more defaulters.</p>
+                        <div class="chart" data-chart="cc-test"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>How much each model overfits</h4>
+                        <p class="chart-note">Training AUC minus test AUC. Smaller is safer on new clients.</p>
+                        <div class="chart" data-chart="cc-gap"></div>
+                    </div>
+                </div>
+                <div class="panel-foot">
+                    <a href="projects/credit-default.html">Read the case study →</a>
+                    <a href="https://github.com/syedahafsa135/credit-card-default-prediction" target="_blank" rel="noopener">Notebook on GitHub</a>
                 </div>
             </div>
 
@@ -397,7 +490,7 @@
             <div class="panel" role="tabpanel" id="panel-fyp" aria-labelledby="tab-fyp" tabindex="0" hidden>
                 <div class="panel-head">
                     <h3>How well does my fall and jump model detect?</h3>
-                    <p>My part of a team project: a YOLO11n pose model, 7 classes, 100 epochs, trained on 15,000+ images. Validation set, all 7 classes.</p>
+                    <p>My YOLO11n pose model: 7 classes, 100 epochs, trained on 15,000+ images. Validation set, all 7 classes.</p>
                 </div>
                 <div class="kpis">
                     <div class="kpi"><span class="kpi-value">0.716</span><span class="kpi-label">recall (bounding box)</span></div>
@@ -496,21 +589,66 @@
             <button class="filter" type="button" data-filter="bi" aria-pressed="false">Dashboards / BI</button>
             <button class="filter" type="button" data-filter="software" aria-pressed="false">Software / Systems</button>
         </div>
-        <p class="filter-count" id="filter-count" role="status" aria-live="polite">14 projects</p>
+        <p class="filter-count" id="filter-count" role="status" aria-live="polite">17 projects</p>
 
         <div class="project-list">
 
-            <!-- Fuel subsidy (team) -->
+            <!-- Crime and population -->
+            <article class="project" data-tags="analytics bi">
+                <div class="project-text">
+                    <h3><a href="projects/crime-population.html">Crime and Population in Malaysia</a></h3>
+                    <p class="tools">SQL · ETL · Data Catalog · Parquet · dashboard · public data</p>
+                    <p class="question">Are the states with the most crimes also the riskiest per person?</p>
+                    <p class="desc">An end-to-end pipeline: two public datasets from data.gov.my into cloud storage and a data catalog, explored with SQL, cleaned and joined in a 10-step visual ETL job, saved as Parquet and shown in a 10-graph dashboard.</p>
+                    <p class="result"><strong>Key finding:</strong> crime fell 53.3% from 2016 to 2023. Selangor has the most crimes, but per person Kuala Lumpur (213.7 per 100,000), Kedah and Pulau Pinang rank above it.</p>
+                    <div class="links">
+                        <a href="projects/crime-population.html">See the interactive dashboard →</a>
+                        <a href="https://github.com/syedahafsa135/crime-population-malaysia" target="_blank" rel="noopener">SQL on GitHub</a>
+                        <a href="#dashboard" data-tab="crime">See results</a>
+                    </div>
+                </div>
+                <figure class="project-figure">
+                    <a class="frame photo" href="projects/crime-population.html" tabindex="-1" aria-hidden="true">
+                        <img src="assets/images/crime/crime-rate-by-state.png" alt="" width="1080" height="649" loading="lazy">
+                    </a>
+                    <figcaption>Crimes per 100,000 people by state, 2023, from the interactive dashboard.</figcaption>
+                </figure>
+            </article>
+
+            <!-- Bidara -->
+            <article class="project" data-tags="analytics bi">
+                <div class="project-text">
+                    <h3><a href="projects/bidara-allocation.html">Stock allocation under limited supply</a></h3>
+                    <p class="tools">Excel · Solver · forecasting · integer optimisation · dashboard</p>
+                    <p class="question">How should a company share stock it can't fully supply across 8 products and 12 states?</p>
+                    <p class="desc">I cleaned four years of sales (54,144 records), tested 6 forecasting methods, then built an integer optimisation model in Excel Solver with 96 decisions. I tested 6 what-ifs and made the plan fair across states.</p>
+                    <p class="result"><strong>Key finding:</strong> the best plan earns RM1,186,031 from 80,449 units. My fair version gives every state 79 to 80% of demand for the same revenue, and loses only RM200 if demand is 10% lower, against RM83,000 for Solver's first plan.</p>
+                    <div class="links">
+                        <a href="projects/bidara-allocation.html">Read case study →</a>
+                        <a href="https://github.com/syedahafsa135/bidara-inventory-allocation" target="_blank" rel="noopener">Excel model on GitHub</a>
+                        <a href="#dashboard" data-tab="bidara">See results</a>
+                    </div>
+                </div>
+                <figure class="project-figure">
+                    <a class="frame photo" href="projects/bidara-allocation.html" tabindex="-1" aria-hidden="true">
+                        <img src="assets/images/bidara/fill-rate-by-state.png" alt="" width="952" height="857" loading="lazy">
+                    </a>
+                    <figcaption>Share of demand supplied by state: Solver's first plan against my fair plan.</figcaption>
+                </figure>
+            </article>
+
+            <!-- Fuel subsidy -->
             <article class="project" data-tags="analytics ml bi">
                 <div class="project-text">
-                    <h3><a href="projects/fuel-subsidy.html">Targeted fuel subsidy system (team)</a></h3>
+                    <h3><a href="projects/fuel-subsidy.html">Targeted fuel subsidy system</a></h3>
                     <p class="tools">RapidMiner · Excel · OpenSolver · PowerPoint</p>
                     <p class="question">Which of 500 households should get a fuel subsidy from a fixed RM120,000?</p>
-                    <p class="desc">We predicted each household's risk of fuel hardship, then used an optimisation model to decide who gets paid and how much, with rules that protect lower-income households. Tested across 15 scenarios.</p>
+                    <p class="desc">A system that predicts each household's risk of fuel hardship, then uses an optimisation model to decide who gets paid and how much, with rules that protect lower-income households. Tested across 15 scenarios.</p>
                     <p class="result"><strong>Key finding:</strong> 143 households funded with the whole budget used, 89.2% of the money to B40, and 5.9% more benefit than paying everyone a flat RM600.</p>
-                    <p class="team-note">My part: the RapidMiner analysis and predictive modelling. I also presented the pitch and answered the Q&amp;A.</p>
+                    <p class="team-note">I did the RapidMiner analysis and predictive modelling, presented the pitch and answered the Q&amp;A.</p>
                     <div class="links">
                         <a href="projects/fuel-subsidy.html">Read case study →</a>
+                        <a href="https://github.com/syedahafsa135/fuel-subsidy-optimisation" target="_blank" rel="noopener">Excel model on GitHub</a>
                         <a href="#dashboard" data-tab="subsidy">See results</a>
                     </div>
                 </div>
@@ -519,6 +657,28 @@
                         <img src="assets/images/fuel-subsidy/dashboard-baseline.png" alt="" width="1132" height="509" loading="lazy">
                     </a>
                     <figcaption>The Excel dashboard: 16 indicators, 8 policy checks and a household lookup.</figcaption>
+                </figure>
+            </article>
+
+            <!-- Credit card default -->
+            <article class="project" data-tags="ml analytics">
+                <div class="project-text">
+                    <h3><a href="projects/credit-default.html">Credit card default prediction</a></h3>
+                    <p class="tools">Python · pandas · scikit-learn · Google Colab</p>
+                    <p class="question">Which credit card clients will miss their next payment?</p>
+                    <p class="desc">I cleaned 30,000 client records, split the data before any preparation, and tuned Logistic Regression, Random Forest and Gradient Boosting with 5-fold cross-validation on ROC-AUC.</p>
+                    <p class="result"><strong>Key finding:</strong> Gradient Boosting reached 0.780 test AUC and caught 64% of defaulters. It tied Random Forest on AUC but overfits far less (train–test gap 0.027 against 0.114), so I chose it.</p>
+                    <div class="links">
+                        <a href="projects/credit-default.html">Read case study →</a>
+                        <a href="https://github.com/syedahafsa135/credit-card-default-prediction" target="_blank" rel="noopener">Notebook on GitHub</a>
+                        <a href="#dashboard" data-tab="credit">See results</a>
+                    </div>
+                </div>
+                <figure class="project-figure">
+                    <a class="frame" href="projects/credit-default.html" tabindex="-1" aria-hidden="true">
+                        <img src="assets/images/credit-default/roc-curves.png" alt="" width="1021" height="941" loading="lazy">
+                    </a>
+                    <figcaption>ROC curves of the three tuned models on 8,990 test clients.</figcaption>
                 </figure>
             </article>
 
@@ -571,10 +731,11 @@
                     <h3><a href="projects/kafe-sihat.html">Kafe Sihat pricing model</a></h3>
                     <p class="tools">Excel · regression · cost modelling · sensitivity analysis</p>
                     <p class="question">What price gets a café to RM6,000 a week and keeps its snack affordable?</p>
-                    <p class="desc">We modelled demand from 104 weeks of sales and found the real cost curve, then tested three prices against profit, price and capacity limits. The café is a fictional teaching case.</p>
+                    <p class="desc">A demand model from 104 weeks of sales and the real cost curve, used to test three prices against profit, price and capacity limits. The café is a fictional teaching case.</p>
                     <p class="result"><strong>Key finding:</strong> RM1.50 lifts weekly profit from RM3,544 to RM6,615 and stays within the requested price, but a cost rise of about 11% would remove the margin.</p>
                     <div class="links">
                         <a href="projects/kafe-sihat.html">Read case study →</a>
+                        <a href="https://github.com/syedahafsa135/kafe-sihat-pricing" target="_blank" rel="noopener">Excel model on GitHub</a>
                         <a href="#dashboard" data-tab="kafe">See results</a>
                     </div>
                 </div>
@@ -605,6 +766,24 @@
                         <img src="assets/images/hotel/05_seasonality.png" alt="" width="1200" height="750" loading="lazy">
                     </a>
                     <figcaption>Mean room rate by month (ggplot2): the resort swings from €50 to €188, the city hotel barely moves.</figcaption>
+                </figure>
+            </article>
+
+            <!-- Health insurance EDA -->
+            <article class="project" data-tags="analytics stats">
+                <div class="project-text">
+                    <h3>Health insurance data: cleaning and EDA</h3>
+                    <p class="tools">Python · pandas · seaborn · scikit-learn · SciPy</p>
+                    <p class="question">Can this insurance data be trusted before anyone builds a model on it?</p>
+                    <p class="desc">I checked 1,000 records for gaps, tested whether the gaps were random, filled them, then found outliers with three methods (IQR, z-score and Isolation Forest) before encoding and scaling the data.</p>
+                    <p class="result"><strong>Key finding:</strong> all three methods flagged the same 5 rows, extreme in both BMI and charges. Without them the BMI–charges correlation drops from 0.18 to 0.05, so those 5 rows created the only visible relationship in the data.</p>
+                    <div class="links">
+                        <a href="https://github.com/syedahafsa135/health-insurance-eda" target="_blank" rel="noopener">Notebook on GitHub</a>
+                    </div>
+                </div>
+                <figure class="project-figure">
+                    <span class="frame photo"><img src="assets/images/health-insurance/outliers.png" alt="Scatter of BMI against charges: 995 rows sit below BMI 40 and charges of $50,000, while 5 flagged rows sit far away with BMI 53 to 65 and charges of $103,000 to $149,000." width="980" height="634" loading="lazy"></span>
+                    <figcaption>The 5 flagged rows are extreme in BMI and charges at the same time.</figcaption>
                 </figure>
             </article>
 
@@ -640,6 +819,7 @@
                     <p class="result"><strong>Key finding:</strong> all four cars fit the budget in year 1, but two go over it by year 8. The Perodua Alza scored highest (0.952) and won under all six weight sets.</p>
                     <div class="links">
                         <a href="projects/car-decision.html">Read case study →</a>
+                        <a href="https://github.com/syedahafsa135/car-decision-model" target="_blank" rel="noopener">Excel model on GitHub</a>
                         <a href="#dashboard" data-tab="carchoice">See results</a>
                     </div>
                 </div>
@@ -701,8 +881,8 @@
                     <h3>Real-time anomaly detection for CCTV</h3>
                     <p class="tools">YOLO · OpenCV · Flask · React · Firebase · CVAT</p>
                     <p class="question">Can a camera feed raise an alert the moment someone falls, a fire starts, a weapon appears or a fight breaks out?</p>
-                    <p class="desc">Final year team project at NED University that detects fire, falls, weapons and fights in live video and logs each event for review.</p>
-                    <p class="contrib">My part:</p>
+                    <p class="desc">Final year project at NED University that detects fire, falls, weapons and fights in live video and logs each event for review.</p>
+                    <p class="contrib">What I did:</p>
                     <ul class="contrib-list">
                         <li>Trained the fall and jump detection models on a 15,000+ image, 7-class dataset</li>
                         <li>Annotated video data in CVAT</li>
@@ -712,7 +892,7 @@
                     <!-- Source: validation metrics stored inside fall_jump_combined_1_1_25_yolo11n_best.pt (best epoch, bounding boxes) -->
                     <p class="result"><strong>Key finding:</strong> my 7-class fall and jump model (YOLO11n, 100 epochs) reached 0.72 recall and 0.58 mAP50 across all classes on its validation set.</p>
                     <!-- Research paper: written for a NED University journal. Not hosted, because the PDF lists co-authors' personal emails. -->
-                    <p class="team-note">Co-authored a research paper on the system with three teammates for a NED University journal: <em>Automated Surveillance and Security System using Motion Transfer Technology for Real-Time Anomaly Detection</em>.</p>
+                    <p class="team-note">Co-authored a research paper on the system for a NED University journal: <em>Automated Surveillance and Security System using Motion Transfer Technology for Real-Time Anomaly Detection</em>.</p>
                     <div class="links">
                         <a href="#dashboard" data-tab="fyp">See results</a>
                         <a href="https://github.com/syedahafsa135/survelliance-website" target="_blank" rel="noopener">Code on GitHub</a>
@@ -768,42 +948,24 @@
                 </figure>
             </article>
 
-            <!-- E-Library (team) -->
+            <!-- Khaapa -->
             <article class="project" data-tags="software">
                 <div class="project-text">
-                    <h3>E-library management system (team)</h3>
-                    <p class="tools">ASP.NET · C# · SQL Server · Bootstrap</p>
-                    <p class="question">Can a library run its catalogue, members and loans from one web app?</p>
-                    <p class="desc">University team project. Members sign up, search books and check availability; librarians manage inventory, authors, publishers and member accounts, and record issues and returns. The database is set up from a SQL script for SQL Server.</p>
-                    <p class="team-note">We split the app by module and each built our own module end to end.</p>
+                    <h3><a href="https://khaapakitchen.netlify.app" target="_blank" rel="noopener">Khaapa: food ordering website</a></h3>
+                    <p class="tools">Next.js · TypeScript · Supabase (PostgreSQL) · Tailwind CSS · Netlify</p>
+                    <p class="question">Can a home kitchen take orders online without a delivery app's fees?</p>
+                    <p class="desc">I built a live ordering site for a home kitchen in Karachi: a menu with sizes and extras, a cart and checkout, Google sign-in, order tracking, payment proof upload, reviews, and an admin panel to manage dishes, orders and opening hours.</p>
+                    <p class="how"><strong>How it works:</strong> the data sits in a PostgreSQL database on Supabase, built up through 17 migrations, with row-level security so customers only see their own orders. Each new order alerts the kitchen by email, Telegram and WhatsApp.</p>
                     <div class="links">
-                        <a href="https://github.com/shoaibulhaque/Elibrary-Management" target="_blank" rel="noopener">Team repo on GitHub</a>
+                        <a href="https://khaapakitchen.netlify.app" target="_blank" rel="noopener">Visit the live site</a>
                     </div>
+                    <p class="private-note"><i class="fas fa-lock" aria-hidden="true"></i> The code is private because it holds the business's details. Happy to walk through it in an interview.</p>
                 </div>
                 <figure class="project-figure">
-                    <dl class="mini">
-                        <div><dt>Database</dt><dd>SQL&nbsp;Server</dd></div>
-                        <div><dt>User roles</dt><dd>2</dd></div>
-                    </dl>
-                    <figcaption>Members and librarians (admin), per the project README.</figcaption>
-                </figure>
-            </article>
-
-            <!-- Restaurant website (team) -->
-            <article class="project" data-tags="software">
-                <div class="project-text">
-                    <h3>Restaurant reservation website (team)</h3>
-                    <p class="tools">HTML · CSS · JavaScript</p>
-                    <p class="question">Can diners browse several restaurants' menus and leave reviews in one place?</p>
-                    <p class="desc">Team web project: a home page, login, one menu page per restaurant and a comments page, with a shared style guide.</p>
-                    <p class="team-note">My part: the front end.</p>
-                    <div class="links">
-                        <a href="https://github.com/syedahafsa135/Restaurant-website-using-MERN" target="_blank" rel="noopener">Code on GitHub</a>
-                    </div>
-                </div>
-                <figure class="project-figure">
-                    <span class="frame photo"><img src="assets/images/restaurant/home.jpg" alt="Home page of the restaurant website: dark food photo, gold logo, navigation and a Find a Restaurant button" width="1440" height="900" loading="lazy"></span>
-                    <figcaption>The home page, running locally. 9 pages, including one menu per restaurant.</figcaption>
+                    <a class="frame photo" href="https://khaapakitchen.netlify.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                        <img src="assets/images/khaapa/menu.jpg" alt="" width="1366" height="860" loading="lazy">
+                    </a>
+                    <figcaption>The live menu: each dish opens size, spice and extra options.</figcaption>
                 </figure>
             </article>
 
@@ -1042,6 +1204,6 @@
     </div>
 </footer>
 
-<script src="assets/js/main.js?v=8"></script>
+<script src="assets/js/main.js?v=9"></script>
 </body>
 </html>

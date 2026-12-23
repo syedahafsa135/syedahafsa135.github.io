@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bidara Stock Allocation | Syeda Hafsa</title>
+    <meta name="description" content="Case study: forecasting January demand and sharing limited stock across 8 products and 12 states with an integer optimisation model in Excel Solver, then making the plan fair.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bidara Stock Allocation | Syeda Hafsa">
+    <meta property="og:description" content="Case study: forecasting January demand and sharing limited stock across 8 products and 12 states with an integer optimisation model in Excel Solver, then making the plan fair.">
+    <meta property="og:url" content="https://syedahafsa135.github.io/projects/bidara-allocation.html">
+    <meta property="og:image" content="https://syedahafsa135.github.io/assets/images/bidara/fill-rate-by-state.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=9">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+    <div class="container bar">
+        <a class="brand" href="../index.html">Syeda Hafsa</a>
+        <a class="back-link" href="../index.html#projects"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+    </div>
+</header>
+
+<main id="main" class="cs-body">
+
+<section class="cs-head">
+    <div class="container">
+        <p class="eyebrow">Case study · Forecasting · Optimisation · Excel</p>
+        <h1>How should a company share stock it doesn't have enough of?</h1>
+        <p class="lede">A herbal products company sells 8 products in 12 states, but it can't supply all of its expected January 2023 demand. I forecast that demand and built a plan that earns the most revenue while treating every state fairly.</p>
+        <p class="aside">RM1,186,031 from 80,449 units, and every state gets 79 to 80%.</p>
+        <dl class="cs-meta">
+            <div><dt>Context</dt><dd>TTTU6314 Business Intelligence and Analytics, UKM</dd></div>
+            <div><dt>Data</dt><dd>54,144 sales records, 2019 to 2022</dd></div>
+            <div><dt>Tools</dt><dd>Excel (Solver, formulas, dashboard), PowerPoint</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>The problem</h2>
+        <p>Bidara Enterprise sells 8 bidara products through agents in 12 states and 49 cities. For January 2023 it can deliver only 80% of the demand it expects, and it has only 90% of each product's demand in stock. So it has to choose what to send where. The goal: earn the most revenue, but serve every market fairly.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>What I did</h2>
+        <ol class="steps">
+            <li><strong>Clean and study the sales</strong><span>I combined four years of sales (2019 to 2022) and analysed trends by product, state and month.</span></li>
+            <li><strong>Forecast January</strong><span>I tested 6 forecasting methods on every month of 2022 and chose the average of the last 3 months (7.2% average error).</span></li>
+            <li><strong>Optimise the plan</strong><span>An integer model in Excel Solver decides 96 quantities: 8 products in 12 states. It sends at most 80% of total demand and 90% of each product, gives every market at least 50%, and never more than it wants.</span></li>
+            <li><strong>Test it</strong><span>I ran 6 what-if scenarios on the planning limits and a test with 10% lower demand.</span></li>
+            <li><strong>Make it fair</strong><span>Solver's best plan gave states anywhere from 50% to 94% of demand. I built a fair version that gives every state 79 to 80% for the same revenue.</span></li>
+            <li><strong>Check the level of detail</strong><span>Planning by city needs 392 decisions, more than Solver's limit of 200. Its forecast error is higher (8.7%) and its revenue almost the same, so I planned by state.</span></li>
+        </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Results</h2>
+        <div class="stats">
+            <div class="stat"><span class="stat-value">RM1,186,031</span><span class="stat-label">best revenue, 87% of the most possible</span></div>
+            <div class="stat"><span class="stat-value">80,449</span><span class="stat-label">units sent, the full delivery capacity</span></div>
+            <div class="stat"><span class="stat-value">79–80%</span><span class="stat-label">of demand supplied in every state</span></div>
+            <div class="stat"><span class="stat-value">RM200</span><span class="stat-label">lost by the fair plan if demand is 10% lower (Solver's plan: RM83,000)</span></div>
+        </div>
+
+        <article class="finding">
+            <span class="finding-num" aria-hidden="true">01</span>
+            <div>
+                <h3>Recent months predict January better than past Januaries</h3>
+                <p>Sales grew from RM13.30 million in 2019 to RM16.56 million in 2021, then dipped in 2022. January is not a reliable seasonal month, so methods that copy last year or past Januaries did worst. The 3-month and 6-month averages tied at about 7.2%. I chose the 3-month average because it follows recent changes fastest and is simpler to explain.</p>
+                <h4 class="chart-title">Average forecast error when tested on 2022 (%)</h4>
+                <p class="chart-note">Total error divided by total actual sales, over all 12 states and 8 products. Lower is better.</p>
+                <div class="chart" data-chart="bd-forecast"></div>
+            </div>
+        </article>
+
+        <article class="finding">
+            <span class="finding-num" aria-hidden="true">02</span>
+            <div>
+                <h3>20,113 units of demand can't be delivered, so the cheapest products wait</h3>
+                <p>The plan fills the six higher-priced products to their 90% stock limit. Minyak bidara gets 61% and Sabun buku bidara the 50% minimum, because each unit of them earns less. Delivery capacity is fully used, so it is the limit that holds sales back in this plan.</p>
+                <h4 class="chart-title">Share of each product's forecast demand that is sent (%)</h4>
+                <div class="chart" data-chart="bd-product"></div>
+            </div>
+        </article>
+
+        <article class="finding">
+            <span class="finding-num" aria-hidden="true">03</span>
+            <div>
+                <h3>The same revenue can be shared fairly</h3>
+                <p>Solver's best plan is not unique, and the one it found gave the Federal Territories 94% of demand but Terengganu only 50%. I shared each product in proportion to demand instead. Each product's total stays the same, so revenue stays at RM1,186,031, and every state gets 79 to 80%.</p>
+                <h4 class="chart-title">Share of demand supplied, by state (%)</h4>
+                <p class="chart-note">Average over the 8 products.</p>
+                <div class="chart" data-chart="bd-fill"></div>
+                <p>The fair plan is also safer. If demand comes in 10% lower than forecast, Solver's plan loses RM83,000 in sales, because some states were sent more than they now want. The fair plan loses only RM200.</p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="container">
+        <h2>Try the what-ifs</h2>
+        <div class="dash explorer">
+            <label class="field" for="bd-scenario">Change one planning limit
+                <select id="bd-scenario"></select>
+            </label>
+            <div class="kpis" id="bd-kpis" aria-live="polite"></div>
+            <p class="explorer-note" id="bd-note" aria-live="polite"></p>
+            <p class="fine-print">These are the 6 scenarios I solved and logged in Excel with Solver. The page looks them up. It does not solve the model again. More stock adds more revenue than more delivery space, so stock is the first thing to look at for growth.</p>
+            <noscript><p>This tool needs JavaScript.</p></noscript>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Limitations</h2>
+        <div class="callout">
+        <ul class="plain">
+            <li>Sales stand for demand. If an agent ran out of stock, real demand was higher than the sales in the data.</li>
+            <li>The data has prices but no costs, so the plan maximises revenue, not profit.</li>
+            <li>Prices and agent locations are assumed to stay the same.</li>
+            <li>The forecast covers January 2023 only and should be updated every month.</li>
+            <li>The demand test is simple: every product and state changes by the same 10%.</li>
+        </ul>
+        </div>
+        <p><strong>What I'd do next:</strong> add product costs so the plan can maximise profit, and compare the cost of more stock with the cost of more delivery space before investing.</p>
+        <div class="project-buttons">
+            <a class="btn small" href="https://github.com/syedahafsa135/bidara-inventory-allocation" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Get the Excel model</a>
+            <a class="btn primary small" href="fuel-subsidy.html">Next: Fuel subsidy system</a>
+            <a class="btn small" href="../index.html#projects">Back to all projects</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; <span id="year">2026</span> Syeda Hafsa · <a href="../index.html">Home</a></p>
+    </div>
+</footer>
+
+<script src="../assets/js/main.js?v=9"></script>
+<script src="../assets/js/explorers.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Default Prediction | Syeda Hafsa</title>
+    <meta name="description" content="Case study: predicting which of 30,000 credit card clients will default next month, comparing Logistic Regression, Random Forest and Gradient Boosting in a leakage-free scikit-learn pipeline.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Credit Card Default Prediction | Syeda Hafsa">
+    <meta property="og:description" content="Case study: predicting which of 30,000 credit card clients will default next month, comparing Logistic Regression, Random Forest and Gradient Boosting in a leakage-free scikit-learn pipeline.">
+    <meta property="og:url" content="https://syedahafsa135.github.io/projects/credit-default.html">
+    <meta property="og:image" content="https://syedahafsa135.github.io/assets/images/credit-default/roc-curves.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=9">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+    <div class="container bar">
+        <a class="brand" href="../index.html">Syeda Hafsa</a>
+        <a class="back-link" href="../index.html#projects"><i class="fas fa-arrow-left" aria-hidden="true"></i> All projects</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+    </div>
+</header>
+
+<main id="main" class="cs-body">
+
+<section class="cs-head">
+    <div class="container">
+        <p class="eyebrow">Case study · Classification · Python</p>
+        <h1>Which credit card clients will miss their next payment?</h1>
+        <p class="lede">I compared three tuned models on 30,000 credit card clients, then chose the one most likely to hold up on new clients, not the one with the best-looking score.</p>
+        <p class="aside">0.780 test AUC, and 64% of defaulters caught.</p>
+        <dl class="cs-meta">
+            <div><dt>Context</dt><dd>TC6444 mini project, Master of Data Science, UKM</dd></div>
+            <div><dt>Data</dt><dd>Default of Credit Card Clients, UCI Machine Learning Repository</dd></div>
+            <div><dt>Tools</dt><dd>Python, pandas, scikit-learn, matplotlib, Google Colab</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>The problem</h2>
+        <p>A bank wants to know which clients will default on next month's payment, so it can act early. 22.1% of the clients default. That means a model that always says "no default" is already 77.9% accurate while finding no one. So I judged the models on ROC-AUC and on how many defaulters they catch, not on accuracy.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>What I did</h2>
+        <ol class="steps">
+            <li><strong>Check the data</strong><span>30,000 clients of one Taiwanese bank, April to September 2005, 23 features. No missing values, but 35 duplicate rows (dropped, leaving 29,965) and some category codes the data dictionary doesn't list (moved into "others").</span></li>
+            <li><strong>Keep the outliers</strong><span>The IQR rule flags 8 to 10% of each bill and payment column. A large bill is a real client, not a typing error, so I kept them and reduced their effect with a power transform.</span></li>
+            <li><strong>Split first</strong><span>70/30 stratified split before any scaling, feature selection or tuning, so nothing about the 8,990 test clients leaks into the models.</span></li>
+            <li><strong>Tune three models</strong><span>Logistic Regression, Random Forest and Gradient Boosting, each with 5-fold cross-validation on ROC-AUC and balanced class weights. The number of features kept was tuned too.</span></li>
+            <li><strong>Choose on cross-validation</strong><span>I picked the final model on the cross-validation results, never on the test set, then checked the tuning by extending every search range one step.</span></li>
+        </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Results</h2>
+        <div class="stats">
+            <div class="stat"><span class="stat-value">0.780</span><span class="stat-label">test ROC-AUC, Gradient Boosting</span></div>
+            <div class="stat"><span class="stat-value">64%</span><span class="stat-label">of defaulters caught on the test set (recall 0.638)</span></div>
+            <div class="stat"><span class="stat-value">0.027</span><span class="stat-label">gap between training and test AUC (Random Forest: 0.114)</span></div>
+            <div class="stat"><span class="stat-value">29,965</span><span class="stat-label">clients after removing duplicates</span></div>
+        </div>
+
+        <article class="finding">
+            <span class="finding-num" aria-hidden="true">01</span>
+            <div>
+                <h3>A late payment is the clearest warning</h3>
+                <p>The default rate is 13 to 17% for clients with no delay, 34% for clients one month late and 69% for clients two months late. Differences by sex, education and marital status are small.</p>
+                <figure class="shot">
+                    <img src="../assets/images/credit-default/default-by-repayment-status.png" alt="Bar chart of default rate by repayment status in September. Clients who paid on time or early default at about 13 to 17%. One month late: 34%. Two months late: 69%. The overall rate is 22.1%." width="1380" height="702" loading="lazy">
+                    <figcaption>Default rate by the most recent repayment status. The dashed line is the overall rate, 22.1%.</figcaption>
+                </figure>
+            </div>
+        </article>
+
+        <article class="finding">
+            <span class="finding-num" aria-hidden="true">02</span>
+            <div>
+                <h3>Two models tied, so I chose the one that overfits less</h3>
+                <p>Random Forest and Gradient Boosting tied in cross-validation at 0.783 AUC, ahead of Logistic Regression at 0.744. On the test set Gradient Boosting scored 0.780 and Random Forest 0.779. But Random Forest's training AUC is 0.114 higher than its test AUC, against 0.027 for Gradient Boosting. Gradient Boosting also catches more defaulters: 64% against 59%.</p>
+                <h4 class="chart-title">Test-set scores of the two best models</h4>
+                <p class="chart-note">8,990 test clients the models never saw while training.</p>
+                <div class="chart" data-chart="cc-test"></div>
+                <p>All three models score at or below the 77.9% accuracy of always predicting "no default". That is expected: balanced class weights trade some accuracy for catching more defaulters.</p>
+            </div>
+        </article>
+
+        <article class="finding">
+            <span class="finding-num" aria-hidden="true">03</span>
+            <div>
+                <h3>The model leans on the latest repayment and the credit limit</h3>
+                <p>Shuffling September's repayment status lowers the final model's AUC by about 0.08, far more than any other feature. The credit limit comes second.</p>
+                <figure class="shot">
+                    <img src="../assets/images/credit-default/feature-importance.png" alt="Permutation importance for the Gradient Boosting model. PAY_SEP causes the largest drop in ROC-AUC, about 0.085, then LIMIT_BAL at about 0.019. Every other feature is below 0.01." width="1280" height="742" loading="lazy">
+                    <figcaption>Drop in test AUC when each feature is shuffled. Bigger means the model relies on it more.</figcaption>
+                </figure>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>More from the notebook</h2>
+        <div class="gallery">
+            <figure class="shot">
+                <img src="../assets/images/credit-default/roc-curves.png" alt="ROC curves of the three models on the test set. Gradient Boosting and Random Forest overlap at about 0.78 AUC; Logistic Regression is lower at 0.737." width="1021" height="941" loading="lazy">
+                <figcaption>ROC curves on the test set.</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../assets/images/credit-default/validation-curve.png" alt="Validation curve for Random Forest tree depth. Training AUC rises towards 1.0 as depth grows, while validation AUC peaks near 0.78 at depth 8 and then falls slightly." width="1280" height="702" loading="lazy">
+                <figcaption>Why tuning matters: deeper trees memorise the training clients.</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../assets/images/credit-default/confusion-matrices.png" alt="Confusion matrices for the three models on the 8,990 test clients." width="2133" height="754" loading="lazy">
+                <figcaption>Confusion matrices for the three models on the test set.</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="../assets/images/credit-default/model-comparison.png" alt="Grouped bar chart comparing accuracy, precision, recall, F1 and ROC-AUC on the test set for the three models." width="1781" height="736" loading="lazy">
+                <figcaption>Every test metric for the three models.</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>Limitations</h2>
+        <div class="callout">
+        <ul class="plain">
+            <li>The clients come from one Taiwanese bank in 2005.</li>
+            <li>Some category codes are not documented by the data source.</li>
+            <li>Using sex, age or marital status in credit decisions raises fairness questions.</li>
+        </ul>
+        </div>
+        <p><strong>What I'd do next:</strong> choose a decision threshold from the bank's real cost of a missed default, and test the model without the personal attributes to see how much it needs them.</p>
+        <div class="project-buttons">
+            <a class="btn small" href="https://github.com/syedahafsa135/credit-card-default-prediction" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Notebook on GitHub</a>
+            <a class="btn primary small" href="loan-default.html">Next: Loan default prediction</a>
+            <a class="btn small" href="../index.html#projects">Back to all projects</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; <span id="year">2026</span> Syeda Hafsa · <a href="../index.html">Home</a></p>
+    </div>
+</footer>
+
+<script src="../assets/js/main.js?v=9"></script>
+</body>
+</html>
